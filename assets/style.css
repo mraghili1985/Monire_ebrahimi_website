@@ -523,3 +523,55 @@ html[dir="rtl"] .home .services .c svg{ transform:scaleX(-1); }
 .home .hero h1,.home h1{ text-shadow:none; }
 .home :focus-visible{ outline-color:#FF824D; }
 .home .light-band :focus-visible{ outline-color:#1A1A1A; }
+
+/* =====================================================================
+   PORTFOLIO FORMS on the carbon + pumpkin palette:
+   cover capsules, the diagonal slash, tall numerals, square work
+   ===================================================================== */
+.home .hero{ padding:clamp(12px,3vw,40px) clamp(16px,4vw,32px) clamp(40px,6vw,72px); text-align:center; }
+.home .hero h1{ font-size:clamp(1.9rem,4.4vw,3.4rem); line-height:1.4; max-width:22ch; margin-inline:auto; text-wrap:balance; }
+html[lang="en"] .home .hero h1{ line-height:1.15; max-width:20ch; }
+.home .capsules{ display:flex; justify-content:center; align-items:flex-end; gap:clamp(8px,2vw,24px); margin-block:clamp(28px,4vw,48px); }
+.home .capsule{ margin:0; width:clamp(92px,19vw,210px); aspect-ratio:1/2.1; border-radius:999px; overflow:hidden; border:1.5px solid rgba(255,106,43,.75); box-shadow:0 0 30px rgba(255,106,43,.28); background:#2c2c2c; flex:none; }
+.home .capsule.center{ width:clamp(118px,24vw,270px); margin-bottom:clamp(18px,3vw,44px); }
+.home .capsule img{ width:100%; height:100%; object-fit:cover; box-shadow:none; }
+.home .capsule.center img{ object-position:50% 20%; }
+.home .hero .lead{ margin-inline:auto; text-wrap:pretty; }
+.home .hero-actions{ justify-content:center; }
+
+/* headings carry the portfolio's slash */
+.home h2::after{ content:""; display:inline-block; width:2.2em; height:1.5px; margin-inline-start:.1em; vertical-align:-.1em; background:var(--accent); transform:rotate(-42deg); transform-origin:left center; }
+html[dir="rtl"] .home h2::after{ transform:rotate(42deg); transform-origin:right center; }
+
+/* services as the portfolio's design list */
+.home .services{ grid-template-columns:repeat(6,1fr); gap:clamp(20px,4vw,56px) 16px; }
+.home .services li{ grid-column:span 2; }
+.home .services li:nth-child(4){ grid-column:2 / span 2; }
+.home .services li:nth-child(5){ grid-column:4 / span 2; }
+.home .services a,.home .services a:hover{ justify-content:flex-start; align-items:flex-end; gap:14px; min-height:120px; border:0; box-shadow:none; }
+.home .services .n{ font-family:'Antonio','Vazirmatn',sans-serif; font-weight:700; font-size:clamp(4.2rem,8vw,6.6rem); line-height:.95; color:var(--accent); direction:ltr; align-self:flex-start; }
+.home .services .slash{ width:1px; height:96px; background:rgba(255,255,255,.5); transform:rotate(42deg); flex:none; margin-inline:8px 14px; }
+.home .services .t{ font-size:1.12rem; line-height:1.6; padding-bottom:6px; }
+.home .services a:hover .t{ text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:3px; text-underline-offset:6px; }
+.home .services a:hover .slash{ background:var(--accent); }
+@media (max-width:900px){ .home .services{ grid-template-columns:1fr 1fr; } .home .services li,.home .services li:nth-child(n){ grid-column:auto; } }
+@media (max-width:560px){ .home .services{ grid-template-columns:minmax(0,1fr); gap:4px; } .home .services a{ min-height:104px; } .home .services .n{ min-width:2.1ch; } }
+
+/* square work, as on the portfolio pages */
+.home .hs-track > a{ width:min(44vh,460px,78vw); min-width:220px; max-width:none; }
+.home .hs-track img{ width:100%; height:auto; max-width:100%; aspect-ratio:1; border-radius:0; }
+.home .work .img{ aspect-ratio:1; border-radius:0; }
+
+/* contact closes like the portfolio's last page */
+.home .contact .face{ width:132px; aspect-ratio:2/3; object-fit:cover; object-position:50% 20%; border-radius:999px; margin-bottom:28px; border:2px solid #E8501A; }
+.home .contact .face{ height:auto; }
+.home .contact h2::after{ content:none; }
+.home img[src*="shahang_3d_card"]{ object-fit:contain; background:#fff; }
+
+@media (min-width:901px){
+  .home .hero{ padding-top:8px; }
+  .home .hero h1{ font-size:clamp(1.9rem,5.6vh,3.2rem); max-width:30ch; }
+  .home .capsules{ margin-block:20px 24px; }
+  .home .capsule{ width:min(19vw,190px,16vh); }
+  .home .capsule.center{ width:min(24vw,240px,20vh); margin-bottom:24px; }
+}

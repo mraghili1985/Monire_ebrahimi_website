@@ -7,10 +7,10 @@
   <meta name="description" content="منیره ابراهیمی، طراح بسته‌بندی، هویت بصری و عکاس صنعتی با بیش از ۱۰ سال سابقه. نمونه‌کارها و راه سفارش پروژه.">
   <meta name="theme-color" content="#1A1A1A">
 
-  <!-- Fonts: Vazirmatn (FA) + Questrial (EN) + Cinzel (wordmark only) -->
+  <!-- Fonts: Vazirmatn (FA) + Questrial (EN) + Cinzel (wordmark); Antonio for the big numerals only -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Vazirmatn:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Vazirmatn:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700&family=Antonio:wght@700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
   <link rel="stylesheet" href="assets/style.css">
@@ -53,42 +53,42 @@
 
   <main>
     <!-- ABOUT -->
-    <section id="about" class="hero band">
-      <div class="wrap hero-grid">
-        <div>
-          <h1 data-i18n="hero_h1">بسته‌بندی‌ای طراحی می‌کنم که از چاپخانه هم همان‌طور درمی‌آید که روی مانیتور دیدید</h1>
-          <p class="lead" data-i18n="hero_bio">من منیره ابراهیمی هستم، طراح بسته‌بندی، هویت بصری و عکاس صنعتی. از سال ۱۳۹۴ برای برندها و کارخانه‌ها کار می‌کنم؛ از طرح و خط تیغ تا فایل آمادهٔ چاپ افست و فلکسو و عکس محصول.</p>
-          <div class="hero-actions">
-            <a href="https://wa.me/989226056014" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="message-circle" aria-hidden="true"></i><span data-i18n="btn_wa">پیام در واتساپ</span></a>
-            <a href="#featured" class="btn btn-ghost" data-i18n="btn_projects">دیدن پروژه‌ها</a>
-          </div>
-          <p class="tools" data-i18n="tools">نرم‌افزارها: Photoshop، Illustrator، InDesign، CorelDRAW</p>
+    <section id="about" class="hero">
+      <div class="cover">
+        <h1 data-i18n="hero_h1">بسته‌بندی‌ای طراحی می‌کنم که از چاپخانه هم همان‌طور درمی‌آید که روی مانیتور دیدید</h1>
+        <div class="capsules">
+          <figure class="capsule"><img src="site_assets/photo_veron_nailpolish.jpg" width="1069" height="1069" alt="عکس تبلیغاتی لاک قرمز" data-i18n-alt="cover_alt1"></figure>
+          <figure class="capsule center"><img src="site_assets/portrait_full.jpg" width="640" height="640" alt="منیره ابراهیمی" data-i18n-alt="portrait_alt"></figure>
+          <figure class="capsule"><img src="site_assets/photo_scoop_perfume.jpg" width="1069" height="1069" alt="عکس تبلیغاتی شیشهٔ عطر" data-i18n-alt="cover_alt2"></figure>
         </div>
-        <div class="portrait">
-          <img src="site_assets/portrait_full.jpg" width="640" height="640" alt="منیره ابراهیمی" data-i18n-alt="portrait_alt">
+        <p class="lead" data-i18n="hero_bio">من منیره ابراهیمی هستم، طراح بسته‌بندی، هویت بصری و عکاس صنعتی. از سال ۱۳۹۴ برای برندها و کارخانه‌ها کار می‌کنم؛ از طرح و خط تیغ تا فایل آمادهٔ چاپ افست و فلکسو و عکس محصول.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/989226056014" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="message-circle" aria-hidden="true"></i><span data-i18n="btn_wa">پیام در واتساپ</span></a>
+          <a href="#featured" class="btn btn-ghost" data-i18n="btn_projects">دیدن پروژه‌ها</a>
         </div>
+        <p class="tools" data-i18n="tools">نرم‌افزارها: Photoshop، Illustrator، InDesign، CorelDRAW. سابقهٔ تدریس Photoshop و Illustrator.</p>
       </div>
     </section>
 
     <!-- WHAT I DO (also filters the archive) -->
-    <section id="services" class="band" style="padding-top:0">
+    <section id="services" class="band">
       <div class="wrap">
         <div class="head">
           <h2 data-i18n="services_title">کارهایی که انجام می‌دهم</h2>
           <p data-i18n="services_desc">برای دیدن نمونه‌ها روی هر مورد بزنید.</p>
         </div>
         <ul class="services">
-          <li><a href="#projects" onclick="filterProjects('packaging')"><span class="t" data-i18n="svc_packaging">طراحی بسته‌بندی</span><span class="c"><span data-count-cat="packaging"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
-          <li><a href="#projects" onclick="filterProjects('label')"><span class="t" data-i18n="svc_label">طراحی لیبل</span><span class="c"><span data-count-cat="label"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
-          <li><a href="#projects" onclick="filterProjects('branding')"><span class="t" data-i18n="svc_brand">طراحی لوگو و هویت بصری</span><span class="c"><span data-count-cat="branding"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
-          <li><a href="#projects" onclick="filterProjects('billboard')"><span class="t" data-i18n="svc_billboard">بیلبورد و تبلیغات محیطی</span><span class="c"><span data-count-cat="billboard"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
-          <li><a href="#projects" onclick="filterProjects('photography')"><span class="t" data-i18n="svc_photo">عکاسی تبلیغاتی و صنعتی</span><span class="c"><span data-count-cat="photography"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a href="#projects" onclick="filterProjects('packaging')"><span class="n" data-count-cat="packaging" lang="en" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="t" data-i18n="svc_packaging">طراحی بسته‌بندی</span></a></li>
+          <li><a href="#projects" onclick="filterProjects('label')"><span class="n" data-count-cat="label" lang="en" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="t" data-i18n="svc_label">طراحی لیبل</span></a></li>
+          <li><a href="#projects" onclick="filterProjects('branding')"><span class="n" data-count-cat="branding" lang="en" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="t" data-i18n="svc_brand">طراحی لوگو و هویت بصری</span></a></li>
+          <li><a href="#projects" onclick="filterProjects('billboard')"><span class="n" data-count-cat="billboard" lang="en" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="t" data-i18n="svc_billboard">بیلبورد و تبلیغات محیطی</span></a></li>
+          <li><a href="#projects" onclick="filterProjects('photography')"><span class="n" data-count-cat="photography" lang="en" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="t" data-i18n="svc_photo">عکاسی تبلیغاتی و صنعتی</span></a></li>
         </ul>
       </div>
     </section>
 
     <!-- PRINT KNOW-HOW -->
-    <section id="prepress" class="band" style="padding-top:0">
+    <section id="prepress" class="band">
       <div class="wrap tech">
         <div>
           <h2 data-i18n="tech_title">فایل‌هایی که در چاپخانه مشکل نمی‌سازند</h2>
@@ -116,7 +116,7 @@
           </div>
           <div class="hs-track" id="track">
             <a href="projects/shahang_bisdate.html">
-              <img src="site_assets/shahang_3d_card.jpg" width="920" height="560" alt="جعبهٔ بیسکویت خرمایی شاهنگ" data-i18n-alt="f1_alt">
+              <img src="site_assets/shahang_3d_card.jpg" width="920" height="920" alt="جعبهٔ بیسکویت خرمایی شاهنگ" data-i18n-alt="f1_alt">
               <div class="cap"><h3 data-i18n="f1_t">بسته‌بندی بیسکویت خرمایی شاهنگ</h3><p data-i18n="f1_d">جعبهٔ بیسکویت خرما و دارچین بدون شکر افزوده؛ مقوای ایندربرد ۳۰۰ گرمی و خط تیغی که برای خط تولید طراحی شده.</p></div>
             </a>
             <a href="projects/euphoria_cream.html">
@@ -161,7 +161,7 @@
     </section>
 
     <!-- 3D BOX -->
-    <section id="lab3d" class="band" style="padding-top:0">
+    <section id="lab3d" class="band">
       <div class="wrap lab">
         <div>
           <h2 data-i18n="lab_title">جعبهٔ بیسکویت شاهنگ را خودتان بچرخانید</h2>
@@ -206,6 +206,7 @@
     <section id="contact" class="band light-band">
       <div class="wrap contact">
         <div>
+          <img class="face" src="site_assets/portrait_full.jpg" width="640" height="640" alt="" loading="lazy">
           <h2 data-i18n="contact_title">دربارهٔ پروژه‌تان برایم بنویسید</h2>
           <p class="lead" data-i18n="contact_desc">برای قیمت و زمان‌بندی، بگویید چه محصولی دارید و چه کاری لازم است: طراحی بسته‌بندی، لیبل، هویت بصری، بیلبورد یا عکاسی.</p>
           <div class="contact-actions">
@@ -255,7 +256,7 @@
         btn_wa: 'پیام در واتساپ', btn_projects: 'دیدن پروژه‌ها',
         hero_h1: 'بسته‌بندی‌ای طراحی می‌کنم که از چاپخانه هم همان‌طور درمی‌آید که روی مانیتور دیدید',
         hero_bio: 'من منیره ابراهیمی هستم، طراح بسته‌بندی، هویت بصری و عکاس صنعتی. از سال ۱۳۹۴ برای برندها و کارخانه‌ها کار می‌کنم؛ از طرح و خط تیغ تا فایل آمادهٔ چاپ افست و فلکسو و عکس محصول.',
-        tools: 'نرم‌افزارها: Photoshop، Illustrator، InDesign، CorelDRAW', portrait_alt: 'منیره ابراهیمی',
+        tools: 'نرم‌افزارها: Photoshop، Illustrator، InDesign، CorelDRAW. سابقهٔ تدریس Photoshop و Illustrator.', portrait_alt: 'منیره ابراهیمی', cover_alt1: 'عکس تبلیغاتی لاک قرمز', cover_alt2: 'عکس تبلیغاتی شیشهٔ عطر',
         services_title: 'کارهایی که انجام می‌دهم', services_desc: 'برای دیدن نمونه‌ها روی هر مورد بزنید.',
         svc_packaging: 'طراحی بسته‌بندی', svc_label: 'طراحی لیبل', svc_brand: 'طراحی لوگو و هویت بصری', svc_billboard: 'بیلبورد و تبلیغات محیطی', svc_photo: 'عکاسی تبلیغاتی و صنعتی',
         unit: 'نمونه',
@@ -297,7 +298,7 @@
         btn_wa: 'Message on WhatsApp', btn_projects: 'See projects',
         hero_h1: 'Packaging that prints the way it looked on screen',
         hero_bio: 'I\'m Monire Ebrahimi, a packaging and brand designer and industrial photographer. Since 2015 I\'ve worked with brands and factories, from concept and dielines to press-ready offset and flexo files and product photos.',
-        tools: 'Tools: Photoshop, Illustrator, InDesign, CorelDRAW', portrait_alt: 'Monire Ebrahimi',
+        tools: 'Tools: Photoshop, Illustrator, InDesign, CorelDRAW. Has taught Photoshop and Illustrator.', portrait_alt: 'Monire Ebrahimi', cover_alt1: 'Advertising photo of red nail polish', cover_alt2: 'Advertising photo of a perfume bottle',
         services_title: 'What I do', services_desc: 'Select a service to see its projects.',
         svc_packaging: 'Packaging design', svc_label: 'Label design', svc_brand: 'Logo and brand identity', svc_billboard: 'Billboards and outdoor ads', svc_photo: 'Advertising and industrial photography',
         unit: 'projects',
@@ -460,7 +461,9 @@
     function updateCounts() {
       const fmt = (n) => n.toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'en');
       document.querySelectorAll('[data-count-cat]').forEach(el => {
-        el.textContent = fmt(projectsData.filter(p => p.category === el.dataset.countCat).length) + ' ' + t('unit');
+        const n = projectsData.filter(p => p.category === el.dataset.countCat).length;
+        el.textContent = String(n).padStart(2, '0');
+        el.parentElement.setAttribute('aria-label', el.parentElement.querySelector('.t').textContent + ': ' + fmt(n) + ' ' + t('unit'));
       });
       ['all', 'packaging', 'label', 'branding', 'billboard', 'photography'].forEach(cat => {
         const el = document.getElementById('count-' + cat);
