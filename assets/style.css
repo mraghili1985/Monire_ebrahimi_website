@@ -309,6 +309,8 @@ html[dir="ltr"] body{ font-family:'Questrial','Vazirmatn',sans-serif; }
   background:rgba(26,26,26,.6); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.12);
 }
+/* stays above the positioned/transformed content that scrolls under it (below #progressBar) */
+header.glass-nav{ z-index:50; }
 header.glass-nav > div:first-child{ height:62px !important; }
 .dark header.glass-nav nav a{ color:var(--mist); }
 .dark header.glass-nav nav a:hover,.dark header.glass-nav nav a.on{ color:var(--accent-text); }
@@ -325,7 +327,8 @@ html:has(body.home){ scroll-behavior:auto; }
 
 .home{ --muted:#bdbdbd; --line:rgba(255,255,255,.16); --btn:#FF6A2B; --btn-hover:#FF824D; --btn-text:#1A1A1A; --on-light:#C93A12; --btn-edge:#1A1A1A; font-size:17px; line-height:1.9; margin:0; display:block; min-height:0; }
 .home *{ box-sizing:border-box; }
-.home img{ max-width:100%; display:block; }
+/* height:auto so the width/height attributes reserve space without stretching a resized image */
+.home img{ max-width:100%; height:auto; display:block; }
 .home a{ color:inherit; text-decoration:none; }
 .home [hidden]{ display:none !important; }
 .home svg.lucide{ width:1.15em; height:1.15em; flex:none; }
