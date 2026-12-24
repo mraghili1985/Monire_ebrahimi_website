@@ -26,12 +26,12 @@ TEMPLATE = '''<!DOCTYPE html>
   <meta property="og:type" content="article">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Vazirmatn:wght@200;300;400;500;600;700;800;900&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link rel="stylesheet" href="../assets/style.css">
-  <script>try{{var d=document.documentElement;if(localStorage.getItem('theme')==='dark'){{d.classList.add('dark');d.classList.remove('light')}}if(localStorage.getItem('lang')==='en'){{d.lang='en';d.dir='ltr'}}}}catch(e){{}}</script>
+  <script>try{{var d=document.documentElement;if(true){{d.classList.add('dark');d.classList.remove('light')}}if(localStorage.getItem('lang')==='en'){{d.lang='en';d.dir='ltr'}}}}catch(e){{}}</script>
 </head>
 <body class="antialiased min-h-screen">
   <header class="sticky top-0 z-40 glass-nav">

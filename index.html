@@ -1,1191 +1,550 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="light scroll-smooth">
+<html lang="fa" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منیره ابراهیمی | طراح گرافیک، بسته‌بندی و عکاس صنعتی</title>
-  <meta name="description" content="پورتفولیوی تخصصی منیره ابراهیمی - طراح بسته‌بندی، لیبل تجاری، مسلط به خروجی چاپ افست و فلکسو و عکاسی تبلیغاتی با بیش از ۱۰ سال سابقه">
-  
-  <!-- Fonts: Vazirmatn (Persian) + Syne & Plus Jakarta Sans (English) -->
+  <title>منیره ابراهیمی | طراح بسته‌بندی، هویت بصری و عکاس صنعتی</title>
+  <meta name="description" content="منیره ابراهیمی، طراح بسته‌بندی، هویت بصری و عکاس صنعتی با بیش از ۱۰ سال سابقه. نمونه‌کارها و راه سفارش پروژه.">
+  <meta name="theme-color" content="#1A1A1A">
+
+  <!-- Fonts: Vazirmatn (FA) + Questrial (EN) + Cinzel (wordmark only) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Vazirmatn:wght@300;400;500;600;700;800&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
   <link rel="stylesheet" href="assets/style.css">
-  <script>try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark");document.documentElement.classList.remove("light")}}catch(e){}</script>
+  <script>try{if(localStorage.getItem('lang')==='en'){var d=document.documentElement;d.lang='en';d.dir='ltr'}}catch(e){}</script>
 </head>
-<body class="antialiased min-h-screen relative flex flex-col justify-between">
+<body class="home antialiased">
+  <a href="#about" class="skip" data-i18n="skip">پرش به محتوا</a>
+  <div id="progressBar" aria-hidden="true"></div>
 
-  <!-- Ambient Light Orbs: Soft Lavender & Warm Beige Glow -->
-  <div class="fixed top-0 left-1/4 w-[650px] h-[650px] glow-lavender rounded-full pointer-events-none -z-10"></div>
-  <div class="fixed top-1/2 right-10 w-[550px] h-[550px] glow-beige rounded-full pointer-events-none -z-10"></div>
-  <div class="fixed bottom-10 left-1/3 w-[700px] h-[700px] glow-lavender rounded-full pointer-events-none -z-10"></div>
-
-  <!-- NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo / Wordmark -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full border border-brand-lavender/40 bg-gradient-to-br from-brand-lavenderSoft via-brand-beigeSoft to-transparent flex items-center justify-center text-brand-lavenderDark font-bold text-lg group-hover:scale-105 transition-transform shadow-sm">
-          M
-        </div>
-        <div class="flex flex-col">
-          <span class="text-slate-900 font-bold tracking-tight text-base sm:text-lg group-hover:text-brand-lavenderDark transition-colors" data-i18n="brand_name">
-            منیره ابراهیمی
-          </span>
-          <span class="text-[11px] text-brand-lavenderDark/80 tracking-widest uppercase font-semibold" data-i18n="brand_subtitle">
-            Senior Packaging & Brand Designer
-          </span>
-        </div>
+  <!-- Floating glass capsule navigation (position/blur come from .glass-nav in style.css) -->
+  <header class="glass-nav">
+    <div class="bar">
+      <a href="#about" class="brand" aria-label="منیره ابراهیمی">
+        <span class="mark" aria-hidden="true">M</span>
+        <span class="brand-name" data-i18n="brand_name">منیره ابراهیمی</span>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
-        <a href="#about" class="hover:text-brand-lavenderDark transition-colors" data-i18n="nav_about">درباره من</a>
-        <a href="#lab3d" class="hover:text-brand-lavenderDark transition-colors flex items-center gap-1.5 text-brand-lavenderDark">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-lavender animate-ping"></span>
-          <span data-i18n="nav_3d_lab">استودیو ۳بعدی</span>
-        </a>
-        <a href="#featured" class="hover:text-brand-lavenderDark transition-colors" data-i18n="nav_featured">منتخب پروژه‌ها</a>
-        <a href="#projects" class="hover:text-brand-lavenderDark transition-colors" data-i18n="nav_projects">تمام آثار</a>
-        <a href="#prepress" class="hover:text-brand-lavenderDark transition-colors" data-i18n="nav_prepress">تخصص چاپ و متریال</a>
-        <a href="#contact" class="hover:text-brand-lavenderDark transition-colors" data-i18n="nav_contact">تماس و سفارش</a>
+      <nav aria-label="منوی اصلی" data-i18n-aria="nav_label">
+        <a href="#about" data-i18n="nav_about">درباره من</a>
+        <a href="#featured" data-end="projects" data-i18n="nav_projects">پروژه‌ها</a>
+        <a href="#lab3d" data-i18n="nav_3d">جعبهٔ سه‌بعدی</a>
+        <a href="#contact" data-i18n="nav_contact">تماس</a>
       </nav>
 
-      <!-- Action, Theme Toggle & Language Switcher -->
-      <div class="flex items-center gap-3">
-        
-        <!-- Theme Toggle Button (Light / Dark) -->
-        <button id="themeToggleBtn" onclick="toggleTheme()" title="تغییر حالت تم (روشن / تیره)" class="w-9 h-9 rounded-full border border-brand-lavender/30 hover:border-brand-lavender bg-white hover:bg-brand-lavenderSoft text-slate-700 hover:text-brand-lavenderDark flex items-center justify-center transition-all shadow-sm">
-          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
-        </button>
-
-        <!-- Language Switcher Button -->
-        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-full border border-brand-lavender/30 hover:border-brand-lavender bg-white hover:bg-brand-lavenderSoft text-xs font-bold text-brand-lavenderDark flex items-center gap-1.5 transition-all shadow-sm">
-          <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-lavender"></i>
-          <span id="langText">EN</span>
-        </button>
-
-        <!-- CTA Button with Warm Beige/Lavender Styling -->
-        <a href="https://wa.me/989226056014" target="_blank" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 hover:bg-brand-lavenderDark text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all">
-          <i data-lucide="message-square" class="w-4 h-4 text-brand-beigeLight"></i>
-          <span data-i18n="btn_consultation">مشاوره پروژه</span>
-        </a>
-
-        <!-- Mobile Menu Toggle -->
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-black/5">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
+      <div class="bar-end">
+        <button id="langToggleBtn" class="lang" onclick="toggleLanguage()" aria-label="Switch to English"><span id="langText" lang="en">EN</span></button>
+        <a href="https://wa.me/989226056014" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="message-circle" aria-hidden="true"></i><span data-i18n="btn_wa">پیام در واتساپ</span></a>
+        <button class="burger" id="burger" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobileMenu" aria-label="باز کردن منو" data-i18n-aria="menu_open"><i data-lucide="menu" aria-hidden="true"></i></button>
       </div>
-
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden glass-nav border-t border-slate-200 px-4 pt-3 pb-6 flex flex-col gap-4 text-sm font-semibold">
-      <a href="#about" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-lavenderDark py-1" data-i18n="nav_about">درباره من</a>
-      <a href="#lab3d" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-lavenderDark py-1" data-i18n="nav_3d_lab">استودیو ۳بعدی بسته‌بندی</a>
-      <a href="#featured" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-lavenderDark py-1" data-i18n="nav_featured">منتخب پروژه‌ها</a>
-      <a href="#projects" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-lavenderDark py-1" data-i18n="nav_projects">تمام آثار</a>
-      <a href="#prepress" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-lavenderDark py-1" data-i18n="nav_prepress">تخصص چاپ و متریال</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="text-slate-700 hover:text-brand-lavenderDark py-1" data-i18n="nav_contact">تماس و سفارش</a>
-      <a href="https://wa.me/989226056014" target="_blank" class="w-full text-center py-2.5 rounded-full bg-slate-900 text-white font-bold text-xs">
-        واتساپ مستقیم: 09226056014
-      </a>
+    <div id="mobileMenu" hidden>
+      <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav_about">درباره من</a>
+      <a href="#featured" onclick="toggleMobileMenu()" data-i18n="nav_projects">پروژه‌ها</a>
+      <a href="#lab3d" onclick="toggleMobileMenu()" data-i18n="nav_3d">جعبهٔ سه‌بعدی</a>
+      <a href="#contact" onclick="toggleMobileMenu()" data-i18n="nav_contact">تماس</a>
+      <a href="https://wa.me/989226056014" target="_blank" rel="noopener" data-i18n="btn_wa">پیام در واتساپ</a>
     </div>
   </header>
 
   <main>
-    <!-- HERO SECTION: ABOUT ME FIRST (Gallery Light Editorial Style) -->
-    <section id="about" class="pt-12 sm:pt-20 pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        
-        <!-- Left/Start Content: The Narrative -->
-        <div class="lg:col-span-7 flex flex-col justify-center">
-          
-          <!-- Pill Tag: Lavender & Beige Light Theme with 3D Sparkle -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand-lavender/30 bg-brand-lavenderSoft text-brand-lavenderDark text-xs font-bold tracking-wide w-fit mb-6 shadow-sm">
-            <span class="w-2 h-2 rounded-full bg-brand-lavender animate-pulse"></span>
-            <span data-i18n="hero_pill">طراح گرافیک، بسته‌بندی و عکاس صنعتی</span>
+    <!-- ABOUT -->
+    <section id="about" class="hero band">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 data-i18n="hero_h1">بسته‌بندی‌ای طراحی می‌کنم که از چاپخانه هم همان‌طور درمی‌آید که روی مانیتور دیدید</h1>
+          <p class="lead" data-i18n="hero_bio">من منیره ابراهیمی هستم، طراح بسته‌بندی، هویت بصری و عکاس صنعتی. از سال ۱۳۹۴ برای برندها و کارخانه‌ها کار می‌کنم؛ از طرح و خط تیغ تا فایل آمادهٔ چاپ افست و فلکسو و عکس محصول.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/989226056014" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="message-circle" aria-hidden="true"></i><span data-i18n="btn_wa">پیام در واتساپ</span></a>
+            <a href="#featured" class="btn btn-ghost" data-i18n="btn_projects">دیدن پروژه‌ها</a>
           </div>
+          <p class="tools" data-i18n="tools">نرم‌افزارها: Photoshop، Illustrator، InDesign، CorelDRAW</p>
+        </div>
+        <div class="portrait">
+          <img src="site_assets/portrait_full.jpg" width="640" height="640" alt="منیره ابراهیمی" data-i18n-alt="portrait_alt">
+        </div>
+      </div>
+    </section>
 
-          <!-- Bold Editorial Headline -->
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.25] text-slate-900 mb-6">
-            <span data-i18n="hero_h1_part1">خلق بسته‌بندی‌های متمایز</span><br>
-            <span class="shimmer-text" data-i18n="hero_h1_part2">با مهندسی دقیق چاپ و عکاسی</span>
-          </h1>
+    <!-- WHAT I DO (also filters the archive) -->
+    <section id="services" class="band" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-i18n="services_title">کارهایی که انجام می‌دهم</h2>
+          <p data-i18n="services_desc">برای دیدن نمونه‌ها روی هر مورد بزنید.</p>
+        </div>
+        <ul class="services">
+          <li><a href="#projects" onclick="filterProjects('packaging')"><span class="t" data-i18n="svc_packaging">طراحی بسته‌بندی</span><span class="c"><span data-count-cat="packaging"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a href="#projects" onclick="filterProjects('label')"><span class="t" data-i18n="svc_label">طراحی لیبل</span><span class="c"><span data-count-cat="label"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a href="#projects" onclick="filterProjects('branding')"><span class="t" data-i18n="svc_brand">طراحی لوگو و هویت بصری</span><span class="c"><span data-count-cat="branding"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a href="#projects" onclick="filterProjects('billboard')"><span class="t" data-i18n="svc_billboard">بیلبورد و تبلیغات محیطی</span><span class="c"><span data-count-cat="billboard"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
+          <li><a href="#projects" onclick="filterProjects('photography')"><span class="t" data-i18n="svc_photo">عکاسی تبلیغاتی و صنعتی</span><span class="c"><span data-count-cat="photography"></span><i data-lucide="arrow-right" aria-hidden="true"></i></span></a></li>
+        </ul>
+      </div>
+    </section>
 
-          <!-- About Me Elevator Pitch -->
-          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl font-normal" data-i18n="hero_bio">
-            من <strong class="text-slate-900 font-bold">منیره ابراهیمی</strong> هستم؛ فارغ‌التحصیل گرافیک با بیش از <strong class="text-brand-lavenderDark font-bold">۱۰ سال سابقه تخصصی (از سال ۱۳۹۴)</strong> در زمینه خلق هویت بصری برندها، مهندسی خط تیغ و طراحی بسته‌بندی صنایع آرایشی، غذایی و صنعتی. تسلط کامل بر خروجی فایل‌های آماده برای چاپ‌های صنعتی افست و فلکسو و عکاسی حرفه‌ای استودیویی از محصول، پیونددهنده ایده تا ظهور درخشان کالای شما در قفسه بازار است.
-          </p>
-          <div class="flex flex-wrap items-center gap-2 mb-8" aria-label="Software">
-            <span class="design-label ml-2 mr-2">SOFTWARE</span>
-            <span class="skill-pill">Adobe Photoshop</span><span class="skill-pill">Adobe Illustrator</span>
-            <span class="skill-pill">Adobe InDesign</span><span class="skill-pill">CorelDRAW</span><span class="skill-pill">Photography</span>
+    <!-- PRINT KNOW-HOW -->
+    <section id="prepress" class="band" style="padding-top:0">
+      <div class="wrap tech">
+        <div>
+          <h2 data-i18n="tech_title">فایل‌هایی که در چاپخانه مشکل نمی‌سازند</h2>
+          <p class="lead" style="margin-top:18px" data-i18n="tech_desc">بزرگ‌ترین دغدغهٔ کارخانه‌ها فرق رنگ و ساختار بین فایل روی مانیتور و جعبهٔ چاپ‌شده است. من لیتوگرافی، چاپ افست، فلکسو و قالب‌سازی را می‌شناسم و فایل را طوری آماده می‌کنم که تیراژ بدون ضایعات اضافه چاپ شود.</p>
+          <ul>
+            <li><h3 data-i18n="tech1_t">خط تیغ دقیق</h3><p data-i18n="tech1_d">ضخامت مقوا را در خط تا، قفل‌ها و لبهٔ چسب حساب می‌کنم تا جعبه روی دستگاه جعبه‌چسبان درست بسته شود.</p></li>
+            <li><h3 data-i18n="tech2_t">جداسازی رنگ برای چاپ</h3><p data-i18n="tech2_d">ترام، رنگ مخصوص (پنتون)، اضافهٔ برش (Bleed) و ترپینگ را تنظیم می‌کنم تا رنگ چاپ‌شده با فایل بخواند.</p></li>
+            <li><h3 data-i18n="tech3_t">لایه‌های جلوه‌های بعد از چاپ</h3><p data-i18n="tech3_d">برای طلاکوب، یووی موضعی و امباس لایهٔ جداگانه می‌سازم.</p></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="site_assets/hairdryer_dieline.jpg" width="1069" height="1069" loading="lazy" alt="نقشهٔ خط تیغ یک جعبه" data-i18n-alt="tech_img_alt">
+          <figcaption data-i18n="tech_cap">خط تیغ جعبهٔ سشوار؛ مقوای ۳۵۰ گرمی، ۶۴۰ × ۲۹۵ میلی‌متر</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROJECTS: the one memorable moment — horizontal gallery on white -->
+    <section id="featured" class="light-band" aria-labelledby="featuredTitle">
+      <div class="hs" id="hs">
+        <div class="hs-stick" id="hsStick">
+          <div class="hs-head">
+            <h2 id="featuredTitle" data-i18n="featured_title">پروژه‌های برگزیده</h2>
+            <p data-i18n="featured_desc">برای دیدن پروژه‌های بعدی صفحه را پایین بکشید.</p>
           </div>
-
-
-          <!-- Core Competencies Tags with 3D Hover elevation -->
-          <div class="flex flex-wrap gap-2.5 mb-10">
-            <span class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-brand-lavender/25 flex items-center gap-2 shadow-sm hover:scale-105 transition-transform">
-              <i data-lucide="layers" class="w-4 h-4 text-brand-lavender"></i>
-              <span data-i18n="skill_1">طراحی تخصصی بسته‌بندی و لیبل</span>
-            </span>
-            <span class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-brand-beige/40 flex items-center gap-2 shadow-sm hover:scale-105 transition-transform">
-              <i data-lucide="printer" class="w-4 h-4 text-brand-beigeDark"></i>
-              <span data-i18n="skill_2">مسلط به خروجی چاپ افست و فلکسو</span>
-            </span>
-            <span class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-brand-lavender/25 flex items-center gap-2 shadow-sm hover:scale-105 transition-transform">
-              <i data-lucide="camera" class="w-4 h-4 text-brand-lavender"></i>
-              <span data-i18n="skill_3">عکاسی صنعتی و تبلیغاتی</span>
-            </span>
-            <span class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-brand-beige/40 flex items-center gap-2 shadow-sm hover:scale-105 transition-transform">
-              <i data-lucide="sparkles" class="w-4 h-4 text-brand-beigeDark"></i>
-              <span data-i18n="skill_4">طلاکوب، یووی موضعی و امباس</span>
-            </span>
-          </div>
-
-          <!-- CTA Buttons & Direct Links -->
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#lab3d" class="px-7 py-3.5 rounded-full bg-slate-900 hover:bg-brand-lavenderDark text-white font-bold text-sm tracking-wide shadow-lg flex items-center gap-2 group transition-all">
-              <i data-lucide="box" class="w-4 h-4 text-brand-beigeLight group-hover:rotate-12 transition-transform"></i>
-              <span data-i18n="btn_try_3d">تست تعاملی بسته سه‌بعدی شاهنگ</span>
+          <div class="hs-track" id="track">
+            <a href="projects/shahang_bisdate.html">
+              <img src="site_assets/shahang_3d_card.jpg" width="920" height="560" alt="جعبهٔ بیسکویت خرمایی شاهنگ" data-i18n-alt="f1_alt">
+              <div class="cap"><h3 data-i18n="f1_t">بسته‌بندی بیسکویت خرمایی شاهنگ</h3><p data-i18n="f1_d">جعبهٔ بیسکویت خرما و دارچین بدون شکر افزوده؛ مقوای ایندربرد ۳۰۰ گرمی و خط تیغی که برای خط تولید طراحی شده.</p></div>
             </a>
-
-            <a href="#projects" class="px-6 py-3.5 rounded-full border border-slate-300 hover:border-slate-800 bg-white text-slate-800 font-semibold text-sm flex items-center gap-2 transition-all shadow-sm">
-              <span data-i18n="btn_view_works">مشاهده آرشیو پروژه‌ها</span>
-              <i data-lucide="arrow-down" class="w-4 h-4 text-slate-400"></i>
+            <a href="projects/euphoria_cream.html">
+              <img src="site_assets/euphoria_cream.jpg" width="1069" height="1061" alt="کرم‌های آبرسان هیدرا پلاس" data-i18n-alt="f2_alt">
+              <div class="cap"><h3 data-i18n="f2_t">کرم‌های آبرسان هیدرا پلاس</h3><p data-i18n="f2_d">لیبل متالایز ضدآب برای بطری ۲۵۰ میلی‌لیتری، با رنگ جداگانه برای هر عصاره و طلاکوب.</p></div>
+            </a>
+            <a href="projects/maghsoudi.html">
+              <img src="site_assets/maghsoudi_gaz.jpg" width="1069" height="1069" alt="جعبهٔ گز مقصودی" data-i18n-alt="f3_alt">
+              <div class="cap"><h3 data-i18n="f3_t">جعبهٔ گز مقصودی</h3><p data-i18n="f3_d">هاردباکس با نقش اسلیمی شمسهٔ مسجد شیخ‌لطف‌الله و طلاکوب برجسته.</p></div>
+            </a>
+            <a href="projects/meral_icecream.html">
+              <img src="site_assets/meral_icecream_beach.jpg" width="1069" height="1069" alt="بیلبورد سه‌بعدی بستنی مارال" data-i18n-alt="f4_alt">
+              <div class="cap"><h3 data-i18n="f4_t">کمپین بیلبورد سه‌بعدی مارال</h3><p data-i18n="f4_d">تصویر سه‌بعدی برای بیلبورد شهری، با حال‌وهوای ساحل تابستان.</p></div>
+            </a>
+            <a href="projects/bmg_pump.html">
+              <img src="site_assets/bmg_waterpump.jpg" width="1069" height="1069" alt="بسته‌بندی واترپمپ خودرو" data-i18n-alt="f5_alt">
+              <div class="cap"><h3 data-i18n="f5_t">بسته‌بندی واترپمپ خودرو B.M.G</h3><p data-i18n="f5_d">کارتن ای‌فلوت مقاوم با گرافیک فنی و راهنمای نصب.</p></div>
             </a>
           </div>
-
-        </div>
-
-        <!-- Right/End Image: Monire Ebrahimi's Portrait in Signature Arch with 3D Tilt Card -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="relative w-full max-w-sm sm:max-w-md tilt-card">
-            
-            <!-- Background Arch Aura with Soft Lavender & Warm Beige Glow -->
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-lavender/20 via-brand-beige/25 to-transparent arch-frame filter blur-2xl transform scale-105 pointer-events-none"></div>
-
-            <!-- Foreground Card with Arch -->
-            <div class="relative bg-white p-3.5 arch-frame border border-brand-lavender/30 shadow-2xl glass-card">
-              <div class="glare-overlay"></div>
-              <div class="arch-frame overflow-hidden bg-gradient-to-b from-[#E3E4EF] to-[#EADBB7] h-[460px] relative">
-                <img src="site_assets/portrait.png" alt="منیره ابراهیمی" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60"></div>
-                
-                <!-- Bottom Floating Pill inside image -->
-                <div class="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-white/40 flex items-center justify-between shadow-lg" style="transform: translateZ(35px);">
-                  <div>
-                    <div class="text-slate-900 font-bold text-sm">منیره ابراهیمی</div>
-                    <div class="text-xs text-brand-lavenderDark font-mono font-semibold">طراح گرافیک و عکاس صنعتی</div>
-                  </div>
-                  <div class="w-9 h-9 rounded-full bg-brand-lavenderSoft border border-brand-lavender/30 flex items-center justify-center text-brand-lavenderDark">
-                    <i data-lucide="award" class="w-4 h-4"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Floating Badge: 10+ Years -->
-            <div class="absolute -top-4 -left-4 sm:-left-6 bg-white px-4 py-3 rounded-2xl border border-brand-beigeDark/30 flex items-center gap-3 shadow-xl z-20" style="transform: translateZ(45px);">
-              <div class="text-2xl font-black text-brand-beigeDark">۱۰+</div>
-              <div class="text-[11px] leading-tight text-slate-700 font-bold" data-i18n="badge_years">سال سابقه<br>طراحی حرفه‌ای</div>
-            </div>
-
-            <!-- Floating Badge: Pre-Press -->
-            <div class="absolute -bottom-4 -right-4 sm:-right-6 bg-white px-4 py-3 rounded-2xl border border-brand-lavender/30 flex items-center gap-3 shadow-xl z-20" style="transform: translateZ(45px);">
-              <div class="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></div>
-              <div class="text-[11px] leading-tight text-slate-700 font-bold" data-i18n="badge_prepress">تضمین ۱۰۰٪<br>خروجی استاندارد چاپ</div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         NEW SECTION: THE INTERACTIVE 3D PACKAGING LAB
-         Features the real 3D Box of "Shahang BisDate", 360° mouse drag, and Fold/Unfold CAD Blueprint!
-         ========================================================================= -->
-
-    <!-- DESIGN LIST: overview of work areas (from the PDF portfolio index) -->
-    <section id="design-list" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div class="flex items-end gap-6 mb-10">
-        <h2 class="display-font text-5xl sm:text-7xl text-brand-lavenderDark leading-none">MY DESIGN<br>LIST</h2>
-        <span class="slash-lg hidden sm:block" aria-hidden="true"></span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-        <a href="#projects" onclick="filterProjects('label')" class="design-row group">
-          <span class="design-num" data-count-cat="label">00</span>
-          <span class="slash-sm" aria-hidden="true"></span>
-          <span class="flex flex-col"><span class="design-label">LABEL DESIGN</span><span class="text-lg sm:text-2xl font-bold text-slate-900 group-hover:text-brand-lavenderDark transition-colors">طراحی لیبل</span></span>
-          <i data-lucide="arrow-left" class="w-5 h-5 mr-auto text-brand-lavenderDark opacity-0 group-hover:opacity-100 transition-opacity"></i>
-        </a>
-        <a href="#projects" onclick="filterProjects('billboard')" class="design-row group">
-          <span class="design-num" data-count-cat="billboard">00</span>
-          <span class="slash-sm" aria-hidden="true"></span>
-          <span class="flex flex-col"><span class="design-label">BILLBOARD DESIGN</span><span class="text-lg sm:text-2xl font-bold text-slate-900 group-hover:text-brand-lavenderDark transition-colors">طراحی بیلبورد و محیطی</span></span>
-          <i data-lucide="arrow-left" class="w-5 h-5 mr-auto text-brand-lavenderDark opacity-0 group-hover:opacity-100 transition-opacity"></i>
-        </a>
-        <a href="#projects" onclick="filterProjects('packaging')" class="design-row group">
-          <span class="design-num" data-count-cat="packaging">00</span>
-          <span class="slash-sm" aria-hidden="true"></span>
-          <span class="flex flex-col"><span class="design-label">PACKAGING DESIGN</span><span class="text-lg sm:text-2xl font-bold text-slate-900 group-hover:text-brand-lavenderDark transition-colors">طراحی بسته‌بندی</span></span>
-          <i data-lucide="arrow-left" class="w-5 h-5 mr-auto text-brand-lavenderDark opacity-0 group-hover:opacity-100 transition-opacity"></i>
-        </a>
-        <a href="#projects" onclick="filterProjects('branding')" class="design-row group">
-          <span class="design-num" data-count-cat="branding">00</span>
-          <span class="slash-sm" aria-hidden="true"></span>
-          <span class="flex flex-col"><span class="design-label">LOGO & BRAND IDENTITY</span><span class="text-lg sm:text-2xl font-bold text-slate-900 group-hover:text-brand-lavenderDark transition-colors">طراحی لوگو و هویت بصری</span></span>
-          <i data-lucide="arrow-left" class="w-5 h-5 mr-auto text-brand-lavenderDark opacity-0 group-hover:opacity-100 transition-opacity"></i>
-        </a>
-        <a href="#projects" onclick="filterProjects('photography')" class="design-row group">
-          <span class="design-num" data-count-cat="photography">00</span>
-          <span class="slash-sm" aria-hidden="true"></span>
-          <span class="flex flex-col"><span class="design-label">ADVERTISING PHOTOGRAPHY</span><span class="text-lg sm:text-2xl font-bold text-slate-900 group-hover:text-brand-lavenderDark transition-colors">عکاسی تبلیغاتی و صنعتی</span></span>
-          <i data-lucide="arrow-left" class="w-5 h-5 mr-auto text-brand-lavenderDark opacity-0 group-hover:opacity-100 transition-opacity"></i>
-        </a>
-      </div>
-    </section>
-
-    <section id="lab3d" class="py-16 bg-gradient-to-b from-[#ECEDF1] via-[#E3E4EF]/50 to-[#ECEDF1] border-y border-brand-lavender/20 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          <!-- Left/Description: The 3D Packaging Story -->
-          <div class="lg:col-span-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-lavender/15 text-brand-lavenderDark text-xs font-bold mb-4">
-              <i data-lucide="box" class="w-3.5 h-3.5"></i>
-              <span>استودیوی شبیه‌ساز ۳بعدی بسته‌بندی</span>
-            </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
-              لمس فیزیکی محصول؛<br>
-              <span class="shimmer-text">از نقشه خط تیغ تا جعبه سه‌بعدی شاهنگ</span>
-            </h2>
-            <p class="text-slate-600 text-sm leading-relaxed mb-6 font-normal">
-              این مدل سه‌بعدی تعاملی مستقیماً از فایل مهندسی <strong>«گسترده خرمای شاهنگ (BisDate)»</strong> ساخته شده است. جعبه را با ماوس در تمام جهات بچرخانید تا کیفیت بصری درب، طرفین، بارکد، جدول ترکیبات و آیکون‌های استاندارد را در فضای سه‌بعدی مشاهده کنید.
-            </p>
-
-            <!-- Interactive 3D Controls -->
-            <div class="flex flex-wrap items-center gap-3 mb-6">
-              <button id="toggleFoldBtn" onclick="toggleBoxFold()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-lavenderDark text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all">
-                <i data-lucide="layers" class="w-4 h-4 text-brand-beigeLight"></i>
-                <span id="foldBtnText">مشاهده نقشه گسترده تیغ (Unfold Dieline)</span>
-              </button>
-
-              <button id="autoRotateBtn" onclick="toggleAutoRotate()" class="px-4 py-2.5 rounded-xl bg-white border border-brand-lavender/30 text-slate-700 hover:text-brand-lavenderDark text-xs font-bold flex items-center gap-2 shadow-sm transition-all">
-                <i id="rotateIcon" data-lucide="refresh-cw" class="w-4 h-4 text-brand-lavender"></i>
-                <span id="rotateBtnText">توقف چرخش خودکار</span>
-              </button>
-            </div>
-
-            <!-- Specs Badge -->
-            <div class="p-4 rounded-2xl bg-white/80 border border-brand-lavender/20 shadow-sm text-xs space-y-2 text-slate-600">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800">برند و محصول:</span>
-                <span class="text-brand-lavenderDark font-bold">بیسکویت خرمایی شاهنگ (کد KHS700)</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800">کارفرما:</span>
-                <span>شرکت زرین‌نام اصفهان</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800">متریال و چاپ:</span>
-                <span>ایندربرد بهداشتی ۳۰۰ گرم فودگرید + افست ۵ رنگ</span>
-              </div>
-              <div class="flex items-center justify-between pt-1 border-t border-slate-100">
-                <span class="font-bold text-slate-800">تعامل:</span>
-                <span class="text-amber-600 font-medium">با ماوس یا لمس روی جعبه بکشید (Drag to Rotate 360°)</span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right: The 3D Interactive Stage Canvas -->
-          <div class="lg:col-span-7 flex flex-col items-center justify-center min-h-[460px] relative">
-            
-            <div class="stage-3d w-full max-w-lg h-[400px] flex items-center justify-center relative">
-              
-              <!-- 3D Box Container: Shahang BisDate Box -->
-              <div id="interactiveBox" class="box-3d auto-float" style="transform: rotateX(24deg) rotateY(-32deg);">
-                
-                <!-- Front Face (BisDate Main Title & Biscuits) -->
-                <div class="face-3d face-front rounded-sm"></div>
-
-                <!-- Back Face (BisDate Second Panel) -->
-                <div class="face-3d face-back rounded-sm"></div>
-
-                <!-- Left Face (Dates, Biscuits, Barcode) -->
-                <div class="face-3d face-left rounded-sm"></div>
-
-                <!-- Right Face (Shahang Logo & Arabic/English titles) -->
-                <div class="face-3d face-right rounded-sm"></div>
-
-                <!-- Top Face (Lid with Biscuits, Dates & Cinnamon) -->
-                <div class="face-3d face-top rounded-sm"></div>
-
-                <!-- Bottom Face (Ingredients, Zarrin-nam Co., Standard Icons) -->
-                <div class="face-3d face-bottom rounded-sm"></div>
-
-              </div>
-
-              <!-- Full Dieline Overlay (shows when Unfolded) -->
-              <div id="dielineView" class="dieline-view-wrapper absolute inset-0 hidden flex items-center justify-center p-2 z-20">
-                <div class="bg-white p-3 rounded-2xl border border-brand-lavender/30 shadow-2xl max-w-full">
-                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 text-xs">
-                    <span class="font-mono font-bold text-brand-lavenderDark flex items-center gap-1.5">
-                      <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> FULL FLAT CAD DIELINE (100% SCALE)
-                    </span>
-                    <span class="text-slate-500 font-mono text-[11px]">KHS700 | 2346 x 948 pt</span>
-                  </div>
-                  <img src="site_assets/shahang/dieline_full.jpg" alt="Shahang BisDate Full Dieline" class="w-full max-h-[300px] object-contain rounded-lg border border-slate-100">
-                </div>
-              </div>
-
-              <!-- 3D Ground Shadow below box -->
-              <div id="groundShadow" class="ground-shadow-3d"></div>
-
-            </div>
-
-            <!-- Quick Drag Hint -->
-            <div class="mt-4 text-xs text-slate-400 flex items-center gap-1.5 font-medium">
-              <i data-lucide="move" class="w-3.5 h-3.5 text-brand-lavender"></i>
-              <span>با درگ ماوس جعبه خرمای شاهنگ را آزادانه در فضای ۳بعدی بچرخانید</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Quick Metrics Counter (Social Proof) in Light Card Style -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div class="p-5 rounded-2xl bg-white border border-brand-lavender/15 shadow-sm tilt-card">
-          <div class="glare-overlay"></div>
-          <div class="text-3xl sm:text-4xl font-black text-slate-900 mb-1">۱۰+ سال</div>
-          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_exp">تجربه تخصصی از سال ۱۳۹۴</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white border border-brand-beige/40 shadow-sm tilt-card">
-          <div class="glare-overlay"></div>
-          <div class="text-3xl sm:text-4xl font-black text-brand-beigeDark mb-1">۳ صنعت</div>
-          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_brands">صنایع آرایشی، غذایی و صنعتی</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white border border-brand-lavender/15 shadow-sm tilt-card">
-          <div class="glare-overlay"></div>
-          <div class="text-3xl sm:text-4xl font-black text-brand-lavenderDark mb-1">افست و فلکسو</div>
-          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_press">تسلط به فرآیندهای فنی چاپ</div>
-        </div>
-        <div class="p-5 rounded-2xl bg-white border border-brand-beige/40 shadow-sm tilt-card">
-          <div class="glare-overlay"></div>
-          <div class="text-3xl sm:text-4xl font-black text-brand-beigeDark mb-1">استودیو</div>
-          <div class="text-xs text-slate-500 font-medium" data-i18n="stat_studio">عکاسی صنعتی اختصاصی محصول</div>
+          <div class="hs-bar" aria-hidden="true"><div class="hs-fill" id="hsFill"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: CURATED SHOWCASE (With Shahang BisDate 3D Mockup & Euphoria) -->
-    <section id="featured" class="py-20 bg-[#E4E5EB]/70 border-y border-brand-beige/20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-          <div>
-            <span class="text-xs uppercase tracking-widest text-brand-lavenderDark font-bold" data-i18n="featured_subtitle">منتخب آثار شاخص</span>
-            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-1" data-i18n="featured_title">ویترین پروژه‌های برگزیده</h2>
-          </div>
-          <p class="text-slate-600 text-sm max-w-md mt-3 md:mt-0 font-normal" data-i18n="featured_desc">
-            ترکیبی از پروژه‌های فاخر تجاری با بالاترین دقت در دیزاین، خروجی چاپ صنعتی و جلوه‌های ویژه بصری.
-          </p>
+    <!-- ALL PROJECTS -->
+    <section id="projects" class="band">
+      <div class="wrap">
+        <div class="head">
+          <h2 data-i18n="archive_title">همهٔ پروژه‌ها</h2>
+          <p data-i18n="archive_desc">هر پروژه را باز کنید تا متریال، روش چاپ و رنگ‌ها را ببینید.</p>
         </div>
-
-        <!-- Asymmetric Grid Showcase with 3D Tilt Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-
-          <!-- Card 1: NEW! Shahang BisDate 3D Project (Wide 8 Columns) -->
-          <a href="projects/shahang_bisdate.html" class="block cursor-pointer md:col-span-8 group relative rounded-3xl overflow-hidden glass-card h-[420px] sm:h-[480px] tilt-card">
-            <div class="glare-overlay"></div>
-            <img src="site_assets/shahang_3d_card.jpg" alt="Shahang BisDate 3D Packaging" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-            
-            <div class="absolute top-6 right-6 flex items-center gap-2" style="transform: translateZ(30px);">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950 shadow flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> پروژه جدید ۳بعدی
-              </span>
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-black/60 backdrop-blur-md text-white border border-white/20">
-                Food & Confectionery
-              </span>
-            </div>
-
-            <div class="absolute bottom-8 right-8 left-8" style="transform: translateZ(35px);">
-              <div class="text-brand-beigeLight text-xs font-mono mb-1 tracking-wider font-bold">ZARRIN-NAM ESFAHAN • SHAHANG</div>
-              <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2 group-hover:text-brand-beigeLight transition-colors">بسته‌بندی بیسکویت خرمایی شاهنگ (BisDate)</h3>
-              <p class="text-slate-200 text-xs sm:text-sm line-clamp-2 max-w-xl font-light">
-                طراحی جعبه کارتنی بیسکویت خرمایی دارچینی بدون شکر افزوده با ساختار استاندارد مقوای ایندربرد ۳۰۰ گرم و خط تیغ مهندسی‌شده.
-              </p>
-            </div>
-          </a>
-
-          <!-- Card 2: Euphoria Hydra Plus Series (4 Columns) -->
-          <a href="projects/euphoria_cream.html" class="block cursor-pointer md:col-span-4 group relative rounded-3xl overflow-hidden glass-card h-[420px] sm:h-[480px] tilt-card">
-            <div class="glare-overlay"></div>
-            <img src="site_assets/euphoria_cream.jpg" alt="Euphoria Hydra Plus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
-            
-            <div class="absolute top-6 right-6" style="transform: translateZ(30px);">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-md text-slate-900 shadow">
-                Cosmetics Series
-              </span>
-            </div>
-
-            <div class="absolute bottom-8 right-8 left-8" style="transform: translateZ(35px);">
-              <div class="text-brand-beigeLight text-xs font-mono mb-1 tracking-wider font-bold">EUPHORIA COSMETICS</div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white mb-2 group-hover:text-brand-beigeLight transition-colors">کرم‌های آبرسان هیدرا پلاس</h3>
-              <p class="text-slate-200 text-xs line-clamp-2 font-light">
-                لیبل متالایز ضدآب بطری‌های ۲۵۰ میلی‌لیتری با تفکیک رنگی عصاره‌ها و طلاکوب گرم.
-              </p>
-            </div>
-          </a>
-
-          <!-- Card 3: Maghsoudi Traditional Gaz Box (4 Columns) -->
-          <a href="projects/maghsoudi.html" class="block cursor-pointer md:col-span-4 group relative rounded-3xl overflow-hidden glass-card h-[380px] tilt-card">
-            <div class="glare-overlay"></div>
-            <img src="site_assets/maghsoudi_gaz.jpg" alt="Maghsoudi Gaz" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-            
-            <div class="absolute top-6 right-6" style="transform: translateZ(30px);">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-md text-slate-900 shadow">Edible & Sweets</span>
-            </div>
-
-            <div class="absolute bottom-6 right-6 left-6" style="transform: translateZ(35px);">
-              <div class="text-brand-beigeLight text-xs font-mono mb-1 tracking-wider font-bold">TRADITIONAL LUXURY</div>
-              <h3 class="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-brand-beigeLight transition-colors">جعبه فاخر گز مقصودی</h3>
-              <p class="text-slate-200 text-xs line-clamp-2 font-light">هاردباکس لوکس با شمسه اسلیمی مسجد شیخ‌لطف‌الله و طلاکوب برجسته.</p>
-            </div>
-          </a>
-
-          <!-- Card 4: 3D Urban Billboard (4 Columns) -->
-          <a href="projects/meral_icecream.html" class="block cursor-pointer md:col-span-4 group relative rounded-3xl overflow-hidden glass-card h-[380px] tilt-card">
-            <div class="glare-overlay"></div>
-            <img src="site_assets/meral_icecream_beach.jpg" alt="Meral Ice Cream 3D Billboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-            
-            <div class="absolute top-6 right-6" style="transform: translateZ(30px);">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-md text-slate-900 shadow">3D Billboard Ads</span>
-            </div>
-
-            <div class="absolute bottom-6 right-6 left-6" style="transform: translateZ(35px);">
-              <div class="text-brand-beigeLight text-xs font-mono mb-1 tracking-wider font-bold">MERAL ICE CREAM</div>
-              <h3 class="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-brand-beigeLight transition-colors">کمپین بیلبورد ۳بعدی مارال</h3>
-              <p class="text-slate-200 text-xs line-clamp-2 font-light">رندرینگ سه‌بعدی لارج‌فرمت شهری با فضای پرانرژی ساحلی تابستان.</p>
-            </div>
-          </a>
-
-          <!-- Card 5: Industrial Automotive B.M.G (4 Columns) -->
-          <a href="projects/bmg_pump.html" class="block cursor-pointer md:col-span-4 group relative rounded-3xl overflow-hidden glass-card h-[380px] tilt-card">
-            <div class="glare-overlay"></div>
-            <img src="site_assets/bmg_waterpump.jpg" alt="B.M.G Industrial Water Pump" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
-            
-            <div class="absolute top-6 right-6" style="transform: translateZ(30px);">
-              <span class="px-3.5 py-1 rounded-full text-[11px] font-bold bg-white/90 backdrop-blur-md text-slate-900 shadow">Industrial Packaging</span>
-            </div>
-
-            <div class="absolute bottom-6 right-6 left-6" style="transform: translateZ(35px);">
-              <div class="text-brand-beigeLight text-xs font-mono mb-1 tracking-wider font-bold">INDUSTRIAL EBTEKAR</div>
-              <h3 class="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-brand-beigeLight transition-colors">بسته‌بندی واترپمپ خودرو B.M.G</h3>
-              <p class="text-slate-200 text-xs line-clamp-2 font-light">کارتن ای‌فلوت مقاوم به همراه گرافیک فنی سه‌بعدی و راهنمای نصب.</p>
-            </div>
-          </a>
-
+        <div class="filters" role="group" aria-label="فیلتر پروژه‌ها" data-i18n-aria="filter_label_group">
+          <button type="button" class="chip" onclick="filterProjects('all')" data-filter="all" aria-pressed="true"><span data-i18n="filter_all">همه</span> (<span id="count-all"></span>)</button>
+          <button type="button" class="chip" onclick="filterProjects('packaging')" data-filter="packaging" aria-pressed="false"><span data-i18n="filter_pack">بسته‌بندی</span> (<span id="count-packaging"></span>)</button>
+          <button type="button" class="chip" onclick="filterProjects('label')" data-filter="label" aria-pressed="false"><span data-i18n="filter_label">لیبل</span> (<span id="count-label"></span>)</button>
+          <button type="button" class="chip" onclick="filterProjects('branding')" data-filter="branding" aria-pressed="false"><span data-i18n="filter_brand">هویت بصری</span> (<span id="count-branding"></span>)</button>
+          <button type="button" class="chip" onclick="filterProjects('billboard')" data-filter="billboard" aria-pressed="false"><span data-i18n="filter_billboard">بیلبورد و سه‌بعدی</span> (<span id="count-billboard"></span>)</button>
+          <button type="button" class="chip" onclick="filterProjects('photography')" data-filter="photography" aria-pressed="false"><span data-i18n="filter_photo">عکاسی</span> (<span id="count-photography"></span>)</button>
         </div>
-
+        <div id="projectsGrid" class="grid"><!-- rendered by renderProjects() --></div>
       </div>
     </section>
 
-    <!-- SECTION 3: ALL WORKS ARCHIVE & CATEGORY FILTER -->
-    <section id="projects" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Header -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-xs uppercase tracking-widest text-brand-lavenderDark font-bold" data-i18n="archive_subtitle">آرشیو آثار</span>
-        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-2 mb-4" data-i18n="archive_title">مجموعه پروژه‌های تجاری</h2>
-        <p class="text-slate-600 text-sm sm:text-base font-normal" data-i18n="archive_desc">
-          برای مشاهده جزئیات فنی، پالت رنگی، متریال چاپ و نقشه‌های خط تیغ روی هر پروژه کلیک کنید.
-        </p>
-      </div>
-
-      <!-- B&B Studio Minimalist Filter Toolbar in Soft Lavender / Stone Palette -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-        <button onclick="filterProjects('all')" class="tag-badge active px-4 py-2 rounded-full text-xs font-bold" data-filter="all">
-          <span data-i18n="filter_all">همه آثار</span> (<span id="count-all">17</span>)
-        </button>
-        <button onclick="filterProjects('packaging')" class="tag-badge px-4 py-2 rounded-full text-xs font-bold" data-filter="packaging">
-          <span data-i18n="filter_pack">طراحی بسته‌بندی</span> (<span id="count-packaging">9</span>)
-        </button>
-        <button onclick="filterProjects('label')" class="tag-badge px-4 py-2 rounded-full text-xs font-bold" data-filter="label">
-          <span data-i18n="filter_label">طراحی لیبل</span> (<span id="count-label">2</span>)
-        </button>
-        <button onclick="filterProjects('branding')" class="tag-badge px-4 py-2 rounded-full text-xs font-bold" data-filter="branding">
-          <span data-i18n="filter_brand">هویت بصری و لوگو</span> (<span id="count-branding">2</span>)
-        </button>
-        <button onclick="filterProjects('billboard')" class="tag-badge px-4 py-2 rounded-full text-xs font-bold" data-filter="billboard">
-          <span data-i18n="filter_billboard">بیلبورد و ۳بعدی</span> (<span id="count-billboard">2</span>)
-        </button>
-        <button onclick="filterProjects('photography')" class="tag-badge px-4 py-2 rounded-full text-xs font-bold" data-filter="photography">
-          <span data-i18n="filter_photo">عکاسی صنعتی</span> (<span id="count-photography">2</span>)
-        </button>
-      </div>
-
-      <!-- Dynamic Projects Grid with 3D Tilt support -->
-      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Rendered via JavaScript -->
-      </div>
-
-    </section>
-
-    <!-- SECTION 4: THE TECHNICAL PRE-PRESS ADVANTAGE (Why Monire Ebrahimi) -->
-    <section id="prepress" class="py-20 bg-gradient-to-b from-[#E4E5EB]/80 to-[#ECEDF1] border-t border-brand-beige/25">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          <div class="lg:col-span-5">
-            <span class="text-xs uppercase tracking-widest text-brand-lavenderDark font-bold" data-i18n="tech_subtitle">مزیت فنی رقابتی</span>
-            <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2 mb-6" data-i18n="tech_title">
-              تسلط بر چاپخانه‌ها،<br>نه فقط مانیتور طراحی!
-            </h2>
-            <p class="text-slate-600 text-sm leading-relaxed mb-6 font-normal" data-i18n="tech_desc">
-              یکی از بزرگ‌ترین چالش‌های مدیران صنایع و تولیدکنندگان، تفاوت رنگ و خطای ساختار بسته بین «فایل مانیتور» و «جعبه چاپ‌شده» است. تجربه ۱۰ ساله من در فرآیندهای لیتوگرافی، چاپ افست، فلکسوگرافی و نظارت مستقیم بر قالب‌سازی، این اطمینان را می‌دهد که تیراژ میلیونی شما با کمترین ضایعات و بالاترین کیفیت فیزیکی متولد می‌شود.
-            </p>
-
-            <div class="space-y-4">
-              <div class="p-4 rounded-2xl bg-white border border-brand-lavender/20 shadow-sm flex items-start gap-3.5 tilt-card">
-                <div class="glare-overlay"></div>
-                <div class="p-2.5 rounded-xl bg-brand-lavenderSoft text-brand-lavenderDark mt-0.5 border border-brand-lavender/30">
-                  <i data-lucide="scissors" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h4 class="text-slate-900 font-bold text-sm" data-i18n="tech_item1_title">دقت میلی‌متری در خطوط تیغ (Dieline)</h4>
-                  <p class="text-xs text-slate-500 mt-1 font-normal" data-i18n="tech_item1_desc">محاسبه دقیق ضخامت مقوا در خط تا، قفل‌های زیر و لبه‌های چسب بدون خطا در دستگاه‌های جعبه‌چسبانی.</p>
-                </div>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-white border border-brand-beige/40 shadow-sm flex items-start gap-3.5 tilt-card">
-                <div class="glare-overlay"></div>
-                <div class="p-2.5 rounded-xl bg-brand-beigeSoft text-brand-beigeDark mt-0.5 border border-brand-beige/40">
-                  <i data-lucide="palette" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h4 class="text-slate-900 font-bold text-sm" data-i18n="tech_item2_title">تفکیک رنگ استاندارد (Color Separation)</h4>
-                  <p class="text-xs text-slate-500 mt-1 font-normal" data-i18n="tech_item2_desc">مدیریت ترام‌ها، رنگ‌های پنتون ساختگی (Spot Colors)، اضافه رنگ (Bleed) و ترپینگ (Trapping) برای چاپ تمیز.</p>
-                </div>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-white border border-brand-lavender/20 shadow-sm flex items-start gap-3.5 tilt-card">
-                <div class="glare-overlay"></div>
-                <div class="p-2.5 rounded-xl bg-brand-lavenderSoft text-brand-lavenderDark mt-0.5 border border-brand-lavender/30">
-                  <i data-lucide="sparkle" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h4 class="text-slate-900 font-bold text-sm" data-i18n="tech_item3_title">افکت‌های تکمیلی پس از چاپ</h4>
-                  <p class="text-xs text-slate-500 mt-1 font-normal" data-i18n="tech_item3_desc">طراحی لایه‌های تفکیک‌شده کلیشه طلاکوب، زینک یووی موضعی شنی/براق و امباس برجسته‌سازی.</p>
-                </div>
-              </div>
-            </div>
-
+    <!-- 3D BOX -->
+    <section id="lab3d" class="band" style="padding-top:0">
+      <div class="wrap lab">
+        <div>
+          <h2 data-i18n="lab_title">جعبهٔ بیسکویت شاهنگ را خودتان بچرخانید</h2>
+          <p class="lead" style="margin-top:18px" data-i18n="lab_desc">این مدل سه‌بعدی از فایل برش واقعی جعبه ساخته شده. آن را بکشید تا درب، کناره‌ها، بارکد و جدول ترکیبات را از نزدیک ببینید.</p>
+          <div class="lab-actions">
+            <button type="button" id="toggleFoldBtn" class="btn btn-primary" onclick="toggleBoxFold()" aria-pressed="false"><i data-lucide="layers" aria-hidden="true"></i><span id="foldBtnText">نمایش نقشهٔ برش</span></button>
+            <button type="button" id="autoRotateBtn" class="btn btn-ghost" onclick="toggleAutoRotate()"><i data-lucide="refresh-cw" aria-hidden="true"></i><span id="rotateBtnText">توقف چرخش</span></button>
           </div>
-
-          <!-- Right Showcase: Dieline Blueprint Card -->
-          <div class="lg:col-span-7">
-            <div class="bg-white p-4 rounded-3xl border border-brand-lavender/25 overflow-hidden relative shadow-xl tilt-card">
-              <div class="glare-overlay"></div>
-              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 px-2 text-xs">
-                <span class="text-slate-900 font-mono font-bold flex items-center gap-2">
-                  <i data-lucide="cpu" class="w-4 h-4 text-brand-lavender"></i> TECHNICAL DIELINE SHEET 1:1 SCALE
-                </span>
-                <span class="text-brand-lavenderDark font-mono font-bold">350 GR C1S | 640 x 295 mm</span>
-              </div>
-              <img src="site_assets/hairdryer_dieline.jpg" alt="Technical Packaging Dieline" class="w-full rounded-2xl object-cover hover:scale-[1.02] transition-transform duration-500 border border-slate-100">
-              <div class="p-3 bg-[#ECEDF1] rounded-xl mt-3 flex items-center justify-between text-xs text-slate-700">
-                <span class="flex items-center gap-2 font-medium">
-                  <span class="w-2.5 h-2.5 rounded-full bg-brand-lavender"></span> خط تیغ برش (Cut)
-                  <span class="w-2.5 h-2.5 rounded-full bg-brand-beigeDark ml-2"></span> خط تا (Crease)
-                  <span class="w-2.5 h-2.5 rounded-full bg-slate-900 ml-2"></span> یووی موضعی (Spot UV)
-                </span>
-                <span class="text-brand-lavenderDark font-mono font-bold">Ready for Die-cutting Press</span>
-              </div>
-            </div>
-          </div>
-
+          <dl class="specs">
+            <div><dt data-i18n="spec1_k">محصول</dt><dd data-i18n="spec1_v">بیسکویت خرمایی شاهنگ (کد KHS700)</dd></div>
+            <div><dt data-i18n="spec2_k">کارفرما</dt><dd data-i18n="spec2_v">زرین‌نام اصفهان</dd></div>
+            <div><dt data-i18n="spec3_k">متریال و چاپ</dt><dd data-i18n="spec3_v">ایندربرد ۳۰۰ گرم فودگرید، افست ۵ رنگ</dd></div>
+          </dl>
         </div>
 
+        <div>
+          <div class="stage-3d" id="stage" tabindex="0" role="group" aria-label="مدل سه‌بعدی جعبه؛ با کلیدهای جهت‌دار بچرخانید" data-i18n-aria="stage_label">
+            <div id="interactiveBox" class="box-3d auto-float" style="transform: rotateX(24deg) rotateY(-32deg);" aria-hidden="true">
+              <div class="face-3d face-front"></div>
+              <div class="face-3d face-back"></div>
+              <div class="face-3d face-left"></div>
+              <div class="face-3d face-right"></div>
+              <div class="face-3d face-top"></div>
+              <div class="face-3d face-bottom"></div>
+            </div>
+
+            <div id="dielineView" class="dieline-view-wrapper" hidden style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;z-index:20">
+              <div class="dieline-card">
+                <div class="row"><span data-i18n="dieline_title">نقشهٔ کامل برش (۱۰۰٪)</span><span dir="ltr">KHS700 | 2346 × 948 pt</span></div>
+                <img src="site_assets/shahang/dieline_full.jpg" alt="نقشهٔ کامل برش جعبهٔ شاهنگ" data-i18n-alt="dieline_alt">
+              </div>
+            </div>
+
+            <div id="groundShadow" class="ground-shadow-3d" aria-hidden="true"></div>
+          </div>
+          <p class="stage-note" data-i18n="stage_note">با ماوس یا انگشت بکشید، یا از کلیدهای جهت‌دار استفاده کنید.</p>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 5: CONTACT & PROJECT INQUIRY -->
-    <section id="contact" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-3xl p-8 sm:p-14 border border-brand-lavender/30 relative overflow-hidden shadow-2xl">
-        
-        <!-- Glow Circles: Lavender & Beige -->
-        <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-lavender/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-20 -top-20 w-96 h-96 bg-brand-beige/25 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-          
-          <div class="lg:col-span-7">
-            <span class="text-xs uppercase tracking-widest text-brand-lavenderDark font-bold" data-i18n="contact_subtitle">شروع همکاری</span>
-            <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-2 mb-4" data-i18n="contact_title">
-              آماده‌اید محصول بعدی‌تان در بازار پیشتاز باشد؟
-            </h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 font-normal" data-i18n="contact_desc">
-              برای مشاوره اولیه، طراحی ساختار بسته‌بندی، ریدیزاین خط تولید محصول یا سفارش عکاسی صنعتی، می‌توانید مستقیماً از طریق راه‌های ارتباطی زیر در ارتباط باشید.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 mb-8">
-              <!-- WhatsApp Direct -->
-              <a href="https://wa.me/989226056014" target="_blank" class="px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold text-sm flex items-center justify-center gap-3 shadow-lg shadow-emerald-600/20 transition-all hover:scale-[1.02]">
-                <i data-lucide="message-circle" class="w-5 h-5"></i>
-                <span data-i18n="btn_wa">گفتگو در واتساپ (پاسخ سریع)</span>
-              </a>
-
-              <!-- Call Direct with Warm Paper Style -->
-              <a href="tel:+989226056014" class="px-6 py-4 rounded-2xl border border-slate-300 hover:border-slate-800 bg-[#ECEDF1] text-slate-900 font-bold text-sm flex items-center justify-center gap-3 transition-all shadow-sm hover:scale-[1.02]">
-                <i data-lucide="phone" class="w-5 h-5 text-brand-lavenderDark"></i>
-                <span>۰۹۲۲ ۶۰۵ ۶۰۱۴</span>
-              </a>
-            </div>
-
-            <!-- Social & Details -->
-            <div class="flex items-center gap-6 text-sm text-slate-500 font-medium">
-              <a href="https://instagram.com/moniregraphic.creative" target="_blank" class="hover:text-brand-lavenderDark flex items-center gap-2 transition-colors">
-                <i data-lucide="instagram" class="w-4 h-4 text-pink-500"></i>
-                <span>@moniregraphic.creative</span>
-              </a>
-              <span class="inline-block w-1.5 h-1.5 rounded-full bg-slate-300"></span>
-              <span>تهران / اصفهان / سراسر کشور و پروژه‌های صادراتی</span>
-            </div>
-
+    <!-- CONTACT -->
+    <section id="contact" class="band light-band">
+      <div class="wrap contact">
+        <div>
+          <h2 data-i18n="contact_title">دربارهٔ پروژه‌تان برایم بنویسید</h2>
+          <p class="lead" data-i18n="contact_desc">برای قیمت و زمان‌بندی، بگویید چه محصولی دارید و چه کاری لازم است: طراحی بسته‌بندی، لیبل، هویت بصری، بیلبورد یا عکاسی.</p>
+          <div class="contact-actions">
+            <a href="https://wa.me/989226056014" target="_blank" rel="noopener" class="btn btn-primary"><i data-lucide="message-circle" aria-hidden="true"></i><span data-i18n="btn_wa">پیام در واتساپ</span></a>
+            <a href="tel:+989226056014" class="btn btn-ghost"><i data-lucide="phone" aria-hidden="true"></i><span><span data-i18n="call">تماس با</span> <bdi dir="ltr">0922 605 6014</bdi></span></a>
           </div>
-
-          <!-- Quick Inquiry Card -->
-          <div class="lg:col-span-5 bg-[#ECEDF1] p-6 sm:p-8 rounded-2xl border border-brand-lavender/25 shadow-sm">
-            <h3 class="text-slate-900 font-bold text-lg mb-2" data-i18n="inquiry_title">استعلام سریع پروژه</h3>
-            <p class="text-xs text-slate-500 mb-6 font-normal" data-i18n="inquiry_desc">مشخصات اولیه محصول خود را بفرستید تا بررسی و زمان‌بندی اعلام شود.</p>
-            
-            <form onsubmit="handleInquirySubmit(event)" class="space-y-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="field_name">نام و نام خانوادگی / نام شرکت</label>
-                <input type="text" id="inqName" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-brand-lavender">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="field_phone">شماره تماس یا واتساپ</label>
-                <input type="tel" id="inqPhone" required placeholder="0912..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-brand-lavender text-left" dir="ltr">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="field_service">نوع خدمت مورد نیاز</label>
-                <select id="inqService" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-brand-lavender">
-                  <option value="بسته‌بندی و لیبل">طراحی بسته‌بندی و لیبل محصول</option>
-                  <option value="هویت بصری و لوگو">طراحی هویت بصری و لوگو</option>
-                  <option value="عکاسی صنعتی">عکاسی صنعتی و تبلیغاتی</option>
-                  <option value="بیلبورد و کمپین">طراحی بیلبورد محیطی و ۳بعدی</option>
-                </select>
-              </div>
-
-              <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-brand-lavenderDark text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-md">
-                ارسال درخواست به واتساپ
-              </button>
-            </form>
+          <div class="contact-extra">
+            <a href="https://instagram.com/moniregraphic.creative" target="_blank" rel="noopener"><i data-lucide="instagram" aria-hidden="true"></i><bdi dir="ltr">@moniregraphic.creative</bdi></a>
+            <p data-i18n="where">تهران و اصفهان؛ همکاری با سراسر کشور و پروژه‌های صادراتی</p>
           </div>
-
         </div>
 
+        <form onsubmit="handleInquirySubmit(event)">
+          <h3 data-i18n="form_title">درخواست قیمت و زمان‌بندی</h3>
+          <p class="hint" data-i18n="form_hint">با زدن دکمه، واتساپ با پیام آمادهٔ شما باز می‌شود.</p>
+          <div class="field"><label for="inqName" data-i18n="field_name">نام یا نام شرکت</label><input type="text" id="inqName" required autocomplete="name"></div>
+          <div class="field"><label for="inqPhone" data-i18n="field_phone">شماره تماس یا واتساپ</label><input type="tel" id="inqPhone" required inputmode="tel" autocomplete="tel" placeholder="0912 000 0000" dir="ltr" style="text-align:start"></div>
+          <div class="field"><label for="inqService" data-i18n="field_service">چه کاری لازم دارید؟</label>
+            <select id="inqService">
+              <option value="packaging" data-i18n="opt_packaging">طراحی بسته‌بندی و لیبل</option>
+              <option value="branding" data-i18n="opt_branding">طراحی لوگو و هویت بصری</option>
+              <option value="photography" data-i18n="opt_photo">عکاسی صنعتی و تبلیغاتی</option>
+              <option value="billboard" data-i18n="opt_billboard">بیلبورد و تبلیغات محیطی</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="form_submit">ارسال پیام در واتساپ</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-brand-lavender/15 py-10 bg-[#E4E5EB]/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 font-medium">
-      <div class="flex items-center gap-2">
-        <span class="text-slate-900 font-bold">منیره ابراهیمی</span>
-        <span>|</span>
-        <span class="text-brand-lavenderDark font-semibold">طراح ارشد گرافیک، بسته‌بندی و عکاسی صنعتی</span>
-      </div>
-      <div class="font-normal text-slate-500">
-        شبیه‌ساز ۳بعدی تعاملی • پالت رنگی Lavender × Warm Beige • الهام‌گرفته از B&B Studio و Pearlfisher
-      </div>
+  <footer>
+    <div class="wrap">
+      <span class="wordmark" lang="en" dir="ltr">MONIRE EBRAHIMI</span>
+      <span data-i18n="footer">طراحی بسته‌بندی، هویت بصری و عکاسی صنعتی</span>
     </div>
   </footer>
 
-  <!-- JAVASCRIPT DATA & LOGIC WITH 3D SHAHANG BISDATE BOX -->
   <script src="assets/projects-data.js"></script>
   <script>
-
-    // Multilingual Translations Dictionary
-    const translations = {
+    const T = {
       fa: {
-        brand_name: 'منیره ابراهیمی',
-        brand_subtitle: 'طراح ارشد بسته‌بندی و هویت بصری',
-        nav_about: 'درباره من',
-        nav_3d_lab: 'استودیو ۳بعدی',
-        nav_featured: 'منتخب پروژه‌ها',
-        nav_projects: 'تمام آثار',
-        nav_prepress: 'تخصص چاپ و متریال',
-        nav_contact: 'تماس و سفارش',
-        btn_consultation: 'مشاوره پروژه',
-        hero_pill: 'طراح گرافیک، بسته‌بندی و عکاس صنعتی',
-        hero_h1_part1: 'خلق بسته‌بندی‌های متمایز',
-        hero_h1_part2: 'با مهندسی دقیق چاپ و عکاسی',
-        hero_bio: 'من منیره ابراهیمی هستم؛ فارغ‌التحصیل گرافیک با بیش از ۱۰ سال سابقه تخصصی (از سال ۱۳۹۴) در زمینه خلق هویت بصری برندها، مهندسی خط تیغ و طراحی بسته‌بندی صنایع آرایشی، غذایی و صنعتی. تسلط کامل بر خروجی فایل‌های آماده برای چاپ‌های صنعتی افست و فلکسو و عکاسی حرفه‌ای استودیویی از محصول، پیونددهنده ایده تا ظهور درخشان کالای شما در قفسه بازار است.',
-        skill_1: 'طراحی تخصصی بسته‌بندی و لیبل',
-        skill_2: 'مسلط به خروجی چاپ افست و فلکسو',
-        skill_3: 'عکاسی صنعتی و تبلیغاتی',
-        skill_4: 'طلاکوب، یووی موضعی و امباس',
-        btn_try_3d: 'تست تعاملی بسته سه‌بعدی شاهنگ',
-        btn_view_works: 'مشاهده آرشیو پروژه‌ها',
-        badge_years: 'سال سابقه<br>طراحی حرفه‌ای',
-        badge_prepress: 'تضمین ۱۰۰٪<br>خروجی استاندارد چاپ',
-        stat_exp: 'تجربه تخصصی از سال ۱۳۹۴',
-        stat_brands: 'صنایع آرایشی، غذایی و صنعتی',
-        stat_press: 'تسلط به فرآیندهای فنی چاپ',
-        stat_studio: 'عکاسی صنعتی اختصاصی محصول',
-        featured_subtitle: 'منتخب آثار شاخص',
-        featured_title: 'ویترین پروژه‌های برگزیده',
-        featured_desc: 'ترکیبی از پروژه‌های فاخر تجاری با بالاترین دقت در دیزاین، خروجی چاپ صنعتی و جلوه‌های ویژه بصری.',
-        archive_subtitle: 'آرشیو آثار',
-        archive_title: 'مجموعه پروژه‌های تجاری',
-        archive_desc: 'برای مشاهده جزئیات فنی، پالت رنگی، متریال چاپ و نقشه‌های خط تیغ روی هر پروژه کلیک کنید.',
-        filter_all: 'همه آثار',
-        filter_pack: 'طراحی بسته‌بندی',
-        filter_label: 'طراحی لیبل',
-        filter_brand: 'هویت بصری و لوگو',
-        filter_billboard: 'بیلبورد و ۳بعدی',
-        filter_photo: 'عکاسی صنعتی',
-        tech_subtitle: 'مزیت فنی رقابتی',
-        tech_title: 'تسلط بر چاپخانه‌ها،<br>نه فقط مانیتور طراحی!',
-        tech_desc: 'یکی از بزرگ‌ترین چالش‌های مدیران صنایع و تولیدکنندگان، تفاوت رنگ و خطای ساختار بسته بین «فایل مانیتور» و «جعبه چاپ‌شده» است. تجربه ۱۰ ساله من در فرآیندهای لیتوگرافی، چاپ افست، فلکسوگرافی و نظارت مستقیم بر قالب‌سازی، این اطمینان را می‌دهد که تیراژ میلیونی شما با کمترین ضایعات و بالاترین کیفیت فیزیکی متولد می‌شود.',
-        tech_item1_title: 'دقت میلی‌متری در خطوط تیغ (Dieline)',
-        tech_item1_desc: 'محاسبه دقیق ضخامت مقوا در خط تا، قفل‌های زیر و لبه‌های چسب بدون خطا در دستگاه‌های جعبه‌چسبانی.',
-        tech_item2_title: 'تفکیک رنگ استاندارد (Color Separation)',
-        tech_item2_desc: 'مدیریت ترام‌ها، رنگ‌های پنتون ساختگی (Spot Colors)، اضافه رنگ (Bleed) و ترپینگ (Trapping) برای چاپ تمیز.',
-        tech_item3_title: 'افکت‌های تکمیلی پس از چاپ',
-        tech_item3_desc: 'طراحی لایه‌های تفکیک‌شده کلیشه طلاکوب، زینک یووی موضعی شنی/براق و امباس برجسته‌سازی.',
-        contact_subtitle: 'شروع همکاری',
-        contact_title: 'آماده‌اید محصول بعدی‌تان در بازار پیشتاز باشد؟',
-        contact_desc: 'برای مشاوره اولیه، طراحی ساختار بسته‌بندی، ریدیزاین خط تولید محصول یا سفارش عکاسی صنعتی، می‌توانید مستقیماً از طریق راه‌های ارتباطی زیر در ارتباط باشید.',
-        btn_wa: 'گفتگو در واتساپ (پاسخ سریع)',
-        inquiry_title: 'استعلام سریع پروژه',
-        inquiry_desc: 'مشخصات اولیه محصول خود را بفرستید تا بررسی و زمان‌بندی اعلام شود.',
-        field_name: 'نام و نام خانوادگی / نام شرکت',
-        field_phone: 'شماره تماس یا واتساپ',
-        field_service: 'نوع خدمت مورد نیاز',
-        modal_client: 'کارفرما / برند',
-        modal_year: 'سال اجرا',
-        modal_print: 'تکنیک چاپ',
-        modal_material: 'متریال / ساختار',
-        modal_narrative_title: 'روایت و استراتژی دیزاین',
-        modal_palette_title: 'پالت رنگی فنی و کدهای استاندارد چاپ',
-        modal_gallery_title: 'زوایای دیگر و شات‌های صنعتی',
-        modal_btn_inquire: 'استعلام پروژه مشابه در واتساپ',
-        modal_btn_close: 'بستن پنجره'
+        skip: 'پرش به محتوا', title: 'منیره ابراهیمی | طراح بسته‌بندی، هویت بصری و عکاس صنعتی',
+        desc: 'منیره ابراهیمی، طراح بسته‌بندی، هویت بصری و عکاس صنعتی با بیش از ۱۰ سال سابقه. نمونه‌کارها و راه سفارش پروژه.',
+        brand_name: 'منیره ابراهیمی', nav_label: 'منوی اصلی', menu_open: 'باز کردن منو', menu_close: 'بستن منو',
+        nav_about: 'درباره من', nav_projects: 'پروژه‌ها', nav_3d: 'جعبهٔ سه‌بعدی', nav_contact: 'تماس',
+        btn_wa: 'پیام در واتساپ', btn_projects: 'دیدن پروژه‌ها',
+        hero_h1: 'بسته‌بندی‌ای طراحی می‌کنم که از چاپخانه هم همان‌طور درمی‌آید که روی مانیتور دیدید',
+        hero_bio: 'من منیره ابراهیمی هستم، طراح بسته‌بندی، هویت بصری و عکاس صنعتی. از سال ۱۳۹۴ برای برندها و کارخانه‌ها کار می‌کنم؛ از طرح و خط تیغ تا فایل آمادهٔ چاپ افست و فلکسو و عکس محصول.',
+        tools: 'نرم‌افزارها: Photoshop، Illustrator، InDesign، CorelDRAW', portrait_alt: 'منیره ابراهیمی',
+        services_title: 'کارهایی که انجام می‌دهم', services_desc: 'برای دیدن نمونه‌ها روی هر مورد بزنید.',
+        svc_packaging: 'طراحی بسته‌بندی', svc_label: 'طراحی لیبل', svc_brand: 'طراحی لوگو و هویت بصری', svc_billboard: 'بیلبورد و تبلیغات محیطی', svc_photo: 'عکاسی تبلیغاتی و صنعتی',
+        unit: 'نمونه',
+        tech_title: 'فایل‌هایی که در چاپخانه مشکل نمی‌سازند',
+        tech_desc: 'بزرگ‌ترین دغدغهٔ کارخانه‌ها فرق رنگ و ساختار بین فایل روی مانیتور و جعبهٔ چاپ‌شده است. من لیتوگرافی، چاپ افست، فلکسو و قالب‌سازی را می‌شناسم و فایل را طوری آماده می‌کنم که تیراژ بدون ضایعات اضافه چاپ شود.',
+        tech1_t: 'خط تیغ دقیق', tech1_d: 'ضخامت مقوا را در خط تا، قفل‌ها و لبهٔ چسب حساب می‌کنم تا جعبه روی دستگاه جعبه‌چسبان درست بسته شود.',
+        tech2_t: 'جداسازی رنگ برای چاپ', tech2_d: 'ترام، رنگ مخصوص (پنتون)، اضافهٔ برش (Bleed) و ترپینگ را تنظیم می‌کنم تا رنگ چاپ‌شده با فایل بخواند.',
+        tech3_t: 'لایه‌های جلوه‌های بعد از چاپ', tech3_d: 'برای طلاکوب، یووی موضعی و امباس لایهٔ جداگانه می‌سازم.',
+        tech_img_alt: 'نقشهٔ خط تیغ یک جعبه', tech_cap: 'خط تیغ جعبهٔ سشوار؛ مقوای ۳۵۰ گرمی، ۶۴۰ × ۲۹۵ میلی‌متر',
+        featured_title: 'پروژه‌های برگزیده', featured_desc: 'برای دیدن پروژه‌های بعدی صفحه را پایین بکشید.',
+        f1_t: 'بسته‌بندی بیسکویت خرمایی شاهنگ', f1_d: 'جعبهٔ بیسکویت خرما و دارچین بدون شکر افزوده؛ مقوای ایندربرد ۳۰۰ گرمی و خط تیغی که برای خط تولید طراحی شده.', f1_alt: 'جعبهٔ بیسکویت خرمایی شاهنگ',
+        f2_t: 'کرم‌های آبرسان هیدرا پلاس', f2_d: 'لیبل متالایز ضدآب برای بطری ۲۵۰ میلی‌لیتری، با رنگ جداگانه برای هر عصاره و طلاکوب.', f2_alt: 'کرم‌های آبرسان هیدرا پلاس',
+        f3_t: 'جعبهٔ گز مقصودی', f3_d: 'هاردباکس با نقش اسلیمی شمسهٔ مسجد شیخ‌لطف‌الله و طلاکوب برجسته.', f3_alt: 'جعبهٔ گز مقصودی',
+        f4_t: 'کمپین بیلبورد سه‌بعدی مارال', f4_d: 'تصویر سه‌بعدی برای بیلبورد شهری، با حال‌وهوای ساحل تابستان.', f4_alt: 'بیلبورد سه‌بعدی بستنی مارال',
+        f5_t: 'بسته‌بندی واترپمپ خودرو B.M.G', f5_d: 'کارتن ای‌فلوت مقاوم با گرافیک فنی و راهنمای نصب.', f5_alt: 'بسته‌بندی واترپمپ خودرو',
+        archive_title: 'همهٔ پروژه‌ها', archive_desc: 'هر پروژه را باز کنید تا متریال، روش چاپ و رنگ‌ها را ببینید.', filter_label_group: 'فیلتر پروژه‌ها',
+        filter_all: 'همه', filter_pack: 'بسته‌بندی', filter_label: 'لیبل', filter_brand: 'هویت بصری', filter_billboard: 'بیلبورد و سه‌بعدی', filter_photo: 'عکاسی',
+        lab_title: 'جعبهٔ بیسکویت شاهنگ را خودتان بچرخانید',
+        lab_desc: 'این مدل سه‌بعدی از فایل برش واقعی جعبه ساخته شده. آن را بکشید تا درب، کناره‌ها، بارکد و جدول ترکیبات را از نزدیک ببینید.',
+        fold_open: 'نمایش نقشهٔ برش', fold_close: 'نمایش جعبهٔ سه‌بعدی', rot_stop: 'توقف چرخش', rot_start: 'شروع چرخش',
+        spec1_k: 'محصول', spec1_v: 'بیسکویت خرمایی شاهنگ (کد KHS700)', spec2_k: 'کارفرما', spec2_v: 'زرین‌نام اصفهان',
+        spec3_k: 'متریال و چاپ', spec3_v: 'ایندربرد ۳۰۰ گرم فودگرید، افست ۵ رنگ',
+        stage_label: 'مدل سه‌بعدی جعبه؛ با کلیدهای جهت‌دار بچرخانید', stage_note: 'با ماوس یا انگشت بکشید، یا از کلیدهای جهت‌دار استفاده کنید.',
+        dieline_title: 'نقشهٔ کامل برش (۱۰۰٪)', dieline_alt: 'نقشهٔ کامل برش جعبهٔ شاهنگ',
+        contact_title: 'دربارهٔ پروژه‌تان برایم بنویسید',
+        contact_desc: 'برای قیمت و زمان‌بندی، بگویید چه محصولی دارید و چه کاری لازم است: طراحی بسته‌بندی، لیبل، هویت بصری، بیلبورد یا عکاسی.',
+        call: 'تماس با', where: 'تهران و اصفهان؛ همکاری با سراسر کشور و پروژه‌های صادراتی',
+        form_title: 'درخواست قیمت و زمان‌بندی', form_hint: 'با زدن دکمه، واتساپ با پیام آمادهٔ شما باز می‌شود.',
+        field_name: 'نام یا نام شرکت', field_phone: 'شماره تماس یا واتساپ', field_service: 'چه کاری لازم دارید؟',
+        opt_packaging: 'طراحی بسته‌بندی و لیبل', opt_branding: 'طراحی لوگو و هویت بصری', opt_photo: 'عکاسی صنعتی و تبلیغاتی', opt_billboard: 'بیلبورد و تبلیغات محیطی',
+        form_submit: 'ارسال پیام در واتساپ', footer: 'طراحی بسته‌بندی، هویت بصری و عکاسی صنعتی',
+        card_client: 'کارفرما', wa_hello: 'سلام، می‌خواهم قیمت و زمان‌بندی یک پروژه را بپرسم.', wa_name: 'نام', wa_phone: 'شماره', wa_job: 'کار مورد نیاز'
       },
       en: {
-        brand_name: 'Monire Ebrahimi',
-        brand_subtitle: 'Senior Packaging & Brand Designer',
-        nav_about: 'About',
-        nav_3d_lab: '3D Studio',
-        nav_featured: 'Selected Work',
-        nav_projects: 'All Projects',
-        nav_prepress: 'Print & Pre-Press',
-        nav_contact: 'Contact',
-        btn_consultation: 'Inquire Project',
-        hero_pill: 'Graphic Designer & Industrial Photographer',
-        hero_h1_part1: 'Crafting Distinctive Packaging',
-        hero_h1_part2: 'Through Pre-Press Mastery & Photography',
-        hero_bio: 'I am Monire Ebrahimi, a Graphic & Packaging Designer with 10+ years of professional mastery (since 2015). Specializing in structural dielines, luxury FMCG packaging, brand identity, and industrial product photography. Expert in press-ready offset and flexographic printing standards, ensuring seamless realization from digital vision to physical shelf excellence.',
-        skill_1: 'Packaging & Label Architecture',
-        skill_2: 'Offset & Flexo Pre-Press Precision',
-        skill_3: 'Commercial & Studio Photography',
-        skill_4: 'Hot Stamping Foil & Spot UV Finishes',
-        btn_try_3d: 'Test Shahang 3D Box',
-        btn_view_works: 'Explore All Work',
-        badge_years: 'Years of Pro<br>Design Mastery',
-        badge_prepress: '100% Press-Ready<br>Zero-Error Guarantee',
-        stat_exp: '10+ Years of Craftsmanship',
-        stat_brands: 'Cosmetics, Food & Industrial',
-        stat_press: 'Offset & Flexo Press Mastery',
-        stat_studio: 'Dedicated Commercial Photography',
-        featured_subtitle: 'Curated Excellence',
-        featured_title: 'Selected Works Showcase',
-        featured_desc: 'A fusion of commercial impact, meticulous structural engineering, and elevated aesthetic execution.',
-        archive_subtitle: 'Portfolio Archive',
-        archive_title: 'Complete Commercial Projects',
-        archive_desc: 'Click on any project to explore design narratives, technical specifications, color formulas, and dielines.',
-        filter_all: 'All Works',
-        filter_pack: 'Packaging Design',
-        filter_label: 'Label Design',
-        filter_brand: 'Branding & Logo',
-        filter_billboard: '3D Billboards',
-        filter_photo: 'Industrial Photography',
-        tech_subtitle: 'Competitive Technical Advantage',
-        tech_title: 'Mastery on the Press Floor,<br>Not Just the Design Monitor',
-        tech_desc: 'The greatest gap in the packaging industry is the mismatch between on-screen graphics and physical mass-production results. With over a decade of hands-on expertise in prepress color separation, flexographic plates, offset press checks, and structural knife tolerances, I ensure your multi-million runs produce flawless physical goods with minimal waste.',
-        tech_item1_title: 'Millimeter-Accurate Structural CAD Dielines',
-        tech_item1_desc: 'Exact paper caliper compensation, tuck-in flaps, and glue margins designed for high-speed automated boxing machines.',
-        tech_item2_title: 'Professional Prepress Color Separation',
-        tech_item2_desc: 'Expert raster halftones, custom spot Pantone matching, bleeds, and chokes/traps for crisp registration.',
-        tech_item3_title: 'Post-Press Embellishment Plates',
-        tech_item3_desc: 'Meticulous vector layers for hot foil stamping dies, selective tactile spot UV screens, and multi-level embossing.',
-        contact_subtitle: 'Start a Project',
-        contact_title: 'Ready to Make Your Next Product Stand Out on the Shelf?',
-        contact_desc: 'Reach out directly for project inquiries, packaging structure consulting, product redesigns, or commercial studio photography sessions.',
-        btn_wa: 'Chat on WhatsApp (Instant Reply)',
-        inquiry_title: 'Quick Project Inquiry',
-        inquiry_desc: 'Share your initial product specifications to receive availability and timeline estimates.',
-        field_name: 'Your Name / Company Name',
-        field_phone: 'Phone Number / WhatsApp',
-        field_service: 'Required Capability',
-        modal_client: 'Client / Brand',
-        modal_year: 'Year',
-        modal_print: 'Printing Method',
-        modal_material: 'Material / Substrate',
-        modal_narrative_title: 'Design Strategy & Narrative',
-        modal_palette_title: 'Technical Color Palette & Printing Codes',
-        modal_gallery_title: 'Studio Angles & Additional Assets',
-        modal_btn_inquire: 'Inquire Similar Project via WhatsApp',
-        modal_btn_close: 'Close Project'
+        skip: 'Skip to content', title: 'Monire Ebrahimi | Packaging, brand identity and industrial photography',
+        desc: 'Monire Ebrahimi is a packaging and brand designer and industrial photographer with 10+ years of experience. See her work and start a project.',
+        brand_name: 'Monire Ebrahimi', nav_label: 'Main menu', menu_open: 'Open menu', menu_close: 'Close menu',
+        nav_about: 'About', nav_projects: 'Projects', nav_3d: '3D box', nav_contact: 'Contact',
+        btn_wa: 'Message on WhatsApp', btn_projects: 'See projects',
+        hero_h1: 'Packaging that prints the way it looked on screen',
+        hero_bio: 'I\'m Monire Ebrahimi, a packaging and brand designer and industrial photographer. Since 2015 I\'ve worked with brands and factories, from concept and dielines to press-ready offset and flexo files and product photos.',
+        tools: 'Tools: Photoshop, Illustrator, InDesign, CorelDRAW', portrait_alt: 'Monire Ebrahimi',
+        services_title: 'What I do', services_desc: 'Select a service to see its projects.',
+        svc_packaging: 'Packaging design', svc_label: 'Label design', svc_brand: 'Logo and brand identity', svc_billboard: 'Billboards and outdoor ads', svc_photo: 'Advertising and industrial photography',
+        unit: 'projects',
+        tech_title: 'Files that go to press without surprises',
+        tech_desc: 'The biggest worry for factories is the gap between the file on screen and the printed box. I know lithography, offset, flexo and die-making, so I prepare files that print at full run without extra waste.',
+        tech1_t: 'Accurate dielines', tech1_d: 'I account for board thickness at folds, locks and glue flaps so the box closes correctly on the gluing machine.',
+        tech2_t: 'Color separation for print', tech2_d: 'I set halftones, spot (Pantone) colors, bleed and trapping so the printed color matches the file.',
+        tech3_t: 'Finishing layers', tech3_d: 'I build separate layers for hot foil, spot UV and embossing.',
+        tech_img_alt: 'A packaging dieline', tech_cap: 'Dieline for a hairdryer box: 350 gsm board, 640 × 295 mm',
+        featured_title: 'Selected projects', featured_desc: 'Scroll down to see the next project.',
+        f1_t: 'Shahang BisDate biscuit packaging', f1_d: 'Carton for a no-added-sugar date and cinnamon biscuit: 300 gsm Indreboard and a dieline built for the production line.', f1_alt: 'Shahang date biscuit box',
+        f2_t: 'Hydra Plus moisturising creams', f2_d: 'Waterproof metallised labels for 250 ml bottles, one color per extract, with hot-foil gold.', f2_alt: 'Hydra Plus moisturising creams',
+        f3_t: 'Maghsoudi gaz gift box', f3_d: 'Rigid box with the arabesque rosette of Sheikh Lotfollah Mosque and embossed gold foil.', f3_alt: 'Maghsoudi gaz gift box',
+        f4_t: 'Meral 3D billboard campaign', f4_d: 'A 3D image for a city billboard, with a summer-beach mood.', f4_alt: 'Meral ice cream 3D billboard',
+        f5_t: 'B.M.G car water pump packaging', f5_d: 'Strong E-flute carton with technical graphics and an installation guide.', f5_alt: 'Car water pump packaging',
+        archive_title: 'All projects', archive_desc: 'Open a project to see its materials, print method and colors.', filter_label_group: 'Filter projects',
+        filter_all: 'All', filter_pack: 'Packaging', filter_label: 'Labels', filter_brand: 'Branding', filter_billboard: 'Billboards and 3D', filter_photo: 'Photography',
+        lab_title: 'Turn the Shahang biscuit box yourself',
+        lab_desc: 'This 3D model is built from the box\'s real dieline file. Drag it to see the lid, sides, barcode and ingredients table up close.',
+        fold_open: 'Show dieline', fold_close: 'Show 3D box', rot_stop: 'Pause rotation', rot_start: 'Start rotation',
+        spec1_k: 'Product', spec1_v: 'Shahang date biscuit (KHS700)', spec2_k: 'Client', spec2_v: 'Zarrin-nam, Isfahan',
+        spec3_k: 'Material and print', spec3_v: '300 gsm food-grade Indreboard, 5-color offset',
+        stage_label: '3D box model; rotate it with the arrow keys', stage_note: 'Drag with a mouse or finger, or use the arrow keys.',
+        dieline_title: 'Full dieline (100%)', dieline_alt: 'Full dieline of the Shahang box',
+        contact_title: 'Tell me about your project',
+        contact_desc: 'For a price and timeline, tell me what product you have and what you need: packaging, labels, brand identity, billboards or photography.',
+        call: 'Call', where: 'Tehran and Isfahan; working across Iran and on export projects',
+        form_title: 'Ask for a price and timeline', form_hint: 'When you press the button, WhatsApp opens with your message ready.',
+        field_name: 'Name or company', field_phone: 'Phone or WhatsApp number', field_service: 'What do you need?',
+        opt_packaging: 'Packaging and label design', opt_branding: 'Logo and brand identity', opt_photo: 'Industrial and advertising photography', opt_billboard: 'Billboards and outdoor ads',
+        form_submit: 'Send message on WhatsApp', footer: 'Packaging, brand identity and industrial photography',
+        card_client: 'Client', wa_hello: 'Hello, I\'d like a price and timeline for a project.', wa_name: 'Name', wa_phone: 'Phone', wa_job: 'Needed'
       }
     };
 
     let currentLang = 'fa';
+    let currentFilter = 'all';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const t = (k) => T[currentLang][k];
 
-    // Toggle Language Function
-    function toggleLanguage() {
-      currentLang = (currentLang === 'fa') ? 'en' : 'fa';
-      localStorage.setItem('lang', currentLang);
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = (currentLang === 'fa') ? 'rtl' : 'ltr';
-      
-      document.getElementById('langText').innerText = (currentLang === 'fa') ? 'EN' : 'FA';
-
-      // Update text nodes
-      const elements = document.querySelectorAll('[data-i18n]');
-      elements.forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[currentLang][key]) {
-          el.innerHTML = translations[currentLang][key];
-        }
-      });
-
-      // Re-render project cards with appropriate language
+    function applyLang(lang) {
+      currentLang = lang;
+      const d = document.documentElement;
+      d.lang = lang; d.dir = (lang === 'fa') ? 'rtl' : 'ltr';
+      const langBtn = document.getElementById('langToggleBtn');
+      document.getElementById('langText').textContent = (lang === 'fa') ? 'EN' : 'FA';
+      langBtn.setAttribute('aria-label', (lang === 'fa') ? 'Switch to English' : 'تغییر به فارسی');
+      document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (v) el.textContent = v; });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = t(el.dataset.i18nAlt); if (v) el.setAttribute('alt', v); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = t(el.dataset.i18nAria); if (v) el.setAttribute('aria-label', v); });
+      document.querySelector('.brand').setAttribute('aria-label', t('brand_name'));
+      document.title = t('title');
+      document.querySelector('meta[name="description"]').setAttribute('content', t('desc'));
+      syncBurgerLabel(); syncLabButtons();
       renderProjects(currentFilter);
-      lucide.createIcons();
     }
 
-    // Toggle Theme (Light / Dark)
-    let currentTheme = 'light';
-
-    function toggleTheme() {
-      currentTheme = (currentTheme === 'light') ? 'dark' : 'light';
-      localStorage.setItem('theme', currentTheme);
-      const htmlEl = document.documentElement;
-      const themeIcon = document.getElementById('themeIcon');
-
-      if (currentTheme === 'dark') {
-        htmlEl.classList.remove('light');
-        htmlEl.classList.add('dark');
-        themeIcon.setAttribute('data-lucide', 'sun');
-      } else {
-        htmlEl.classList.remove('dark');
-        htmlEl.classList.add('light');
-        themeIcon.setAttribute('data-lucide', 'moon');
-      }
-      lucide.createIcons();
+    function toggleLanguage() {
+      const next = (currentLang === 'fa') ? 'en' : 'fa';
+      try { localStorage.setItem('lang', next); } catch (e) {}
+      applyLang(next);
     }
 
-    // ========================================================
-    // 3D BOX INTERACTIVE LOGIC: SHAHANG BISDATE BOX
-    // ========================================================
+    // ---------- Mobile menu ----------
+    function syncBurgerLabel() {
+      const open = !document.getElementById('mobileMenu').hidden;
+      const b = document.getElementById('burger');
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label', t(open ? 'menu_close' : 'menu_open'));
+    }
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobileMenu');
+      m.hidden = !m.hidden;
+      syncBurgerLabel();
+    }
+    document.addEventListener('keydown', (e) => {
+      const m = document.getElementById('mobileMenu');
+      if (e.key === 'Escape' && !m.hidden) { m.hidden = true; syncBurgerLabel(); document.getElementById('burger').focus(); }
+    });
+
+    // ---------- 3D box ----------
     const boxEl = document.getElementById('interactiveBox');
-    let isDragging = false;
-    let startX = 0, startY = 0;
+    let isDragging = false, startX = 0, startY = 0;
     let currentRotX = 24, currentRotY = -32;
-    let isFolded = true;
-    let isAutoRotating = true;
+    let isFolded = true, isAutoRotating = !reduceMotion.matches;
 
-    function init3DBoxInteraction() {
-      const stage = document.querySelector('.stage-3d');
-      if (!stage || !boxEl) return;
-
-      stage.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        boxEl.classList.remove('auto-float');
-        boxEl.style.transition = 'none';
-      });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const deltaX = e.clientX - startX;
-        const deltaY = e.clientY - startY;
-
-        currentRotY += deltaX * 0.45;
-        currentRotX -= deltaY * 0.45;
-
-        // Clamp X rotation
-        currentRotX = Math.max(-65, Math.min(65, currentRotX));
-
-        boxEl.style.transform = `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
-        startX = e.clientX;
-        startY = e.clientY;
-      });
-
-      window.addEventListener('mouseup', () => {
-        if (isDragging) {
-          isDragging = false;
-          boxEl.style.transition = 'transform 0.5s ease-out';
-          if (isAutoRotating && isFolded) {
-            boxEl.classList.add('auto-float');
-          }
-        }
-      });
-
-      // Touch events for mobile
-      stage.addEventListener('touchstart', (e) => {
-        isDragging = true;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        boxEl.classList.remove('auto-float');
-        boxEl.style.transition = 'none';
-      });
-
-      window.addEventListener('touchmove', (e) => {
-        if (!isDragging) return;
-        const deltaX = e.touches[0].clientX - startX;
-        const deltaY = e.touches[0].clientY - startY;
-
-        currentRotY += deltaX * 0.45;
-        currentRotX -= deltaY * 0.45;
-        currentRotX = Math.max(-65, Math.min(65, currentRotX));
-
-        boxEl.style.transform = `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-      });
-
-      window.addEventListener('touchend', () => {
-        if (isDragging) {
-          isDragging = false;
-          boxEl.style.transition = 'transform 0.5s ease-out';
-        }
-      });
+    function setBoxTransform() {
+      boxEl.style.transform = `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
     }
-
+    function stopFloat() { boxEl.classList.remove('auto-float'); boxEl.style.transition = 'none'; }
+    function dragMove(x, y) {
+      currentRotY += (x - startX) * 0.45;
+      currentRotX = Math.max(-65, Math.min(65, currentRotX - (y - startY) * 0.45));
+      setBoxTransform(); startX = x; startY = y;
+    }
+    function init3DBoxInteraction() {
+      const stage = document.getElementById('stage');
+      stage.addEventListener('mousedown', (e) => { isDragging = true; startX = e.clientX; startY = e.clientY; stopFloat(); });
+      window.addEventListener('mousemove', (e) => { if (isDragging) dragMove(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false; boxEl.style.transition = 'transform 0.5s ease-out';
+        if (isAutoRotating && isFolded) boxEl.classList.add('auto-float');
+      });
+      stage.addEventListener('touchstart', (e) => { isDragging = true; startX = e.touches[0].clientX; startY = e.touches[0].clientY; stopFloat(); }, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (isDragging) dragMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; boxEl.style.transition = 'transform 0.5s ease-out'; } });
+      stage.addEventListener('keydown', (e) => {
+        const step = 15, k = e.key;
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k) || !isFolded) return;
+        e.preventDefault(); stopFloat(); boxEl.style.transition = 'transform 0.25s ease-out';
+        if (k === 'ArrowLeft') currentRotY -= step;
+        if (k === 'ArrowRight') currentRotY += step;
+        if (k === 'ArrowUp') currentRotX = Math.min(65, currentRotX + step);
+        if (k === 'ArrowDown') currentRotX = Math.max(-65, currentRotX - step);
+        setBoxTransform();
+      });
+      if (reduceMotion.matches) { boxEl.classList.remove('auto-float'); document.getElementById('autoRotateBtn').hidden = true; }
+    }
+    function syncLabButtons() {
+      document.getElementById('foldBtnText').textContent = t(isFolded ? 'fold_open' : 'fold_close');
+      document.getElementById('rotateBtnText').textContent = t(isAutoRotating ? 'rot_stop' : 'rot_start');
+    }
     function toggleBoxFold() {
       isFolded = !isFolded;
-      const foldBtnText = document.getElementById('foldBtnText');
-      const groundShadow = document.getElementById('groundShadow');
-      const dielineView = document.getElementById('dielineView');
-
+      const dieline = document.getElementById('dielineView'), shadow = document.getElementById('groundShadow');
+      document.getElementById('toggleFoldBtn').setAttribute('aria-pressed', String(!isFolded));
       if (!isFolded) {
-        // Unfold flat: show CAD dieline blueprint
-        boxEl.classList.remove('auto-float');
-        boxEl.style.opacity = '0';
-        groundShadow.style.opacity = '0';
-        dielineView.classList.remove('hidden');
-        foldBtnText.innerText = (currentLang === 'fa') ? 'بستن جعبه ۳بعدی (Fold to 3D)' : 'Fold to 3D Box';
+        boxEl.classList.remove('auto-float'); boxEl.style.opacity = '0'; shadow.style.opacity = '0'; dieline.hidden = false;
       } else {
-        // Fold back into 3D box
-        dielineView.classList.add('hidden');
-        boxEl.style.opacity = '1';
-        boxEl.style.transform = 'rotateX(24deg) rotateY(-32deg)';
-        groundShadow.style.opacity = '1';
+        dieline.hidden = true; boxEl.style.opacity = '1'; shadow.style.opacity = '1';
+        currentRotX = 24; currentRotY = -32; setBoxTransform();
         if (isAutoRotating) boxEl.classList.add('auto-float');
-        foldBtnText.innerText = (currentLang === 'fa') ? 'مشاهده نقشه گسترده تیغ (Unfold Dieline)' : 'Unfold Dieline';
       }
+      syncLabButtons();
     }
-
     function toggleAutoRotate() {
       isAutoRotating = !isAutoRotating;
-      const rotateBtnText = document.getElementById('rotateBtnText');
-      if (isAutoRotating) {
-        if (isFolded) boxEl.classList.add('auto-float');
-        rotateBtnText.innerText = (currentLang === 'fa') ? 'توقف چرخش خودکار' : 'Pause Auto-Rotate';
-      } else {
-        boxEl.classList.remove('auto-float');
-        rotateBtnText.innerText = (currentLang === 'fa') ? 'شروع چرخش خودکار' : 'Start Auto-Rotate';
-      }
+      if (isAutoRotating) { if (isFolded) boxEl.classList.add('auto-float'); } else boxEl.classList.remove('auto-float');
+      syncLabButtons();
     }
 
-    // ========================================================
-    // PHYSICS 3D CARD TILT WITH DYNAMIC GLARE
-    // ========================================================
-    function init3DCardTilt() {
-      const cards = document.querySelectorAll('.tilt-card');
-      
-      cards.forEach(card => {
-        const glare = card.querySelector('.glare-overlay');
-
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-
-          const rotX = ((y - centerY) / centerY) * -9; // Max 9 degrees
-          const rotY = ((x - centerX) / centerX) * 9;
-
-          card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.02, 1.02, 1.02)`;
-
-          if (glare) {
-            glare.style.opacity = '1';
-            glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.4) 0%, transparent 60%)`;
-          }
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-          if (glare) glare.style.opacity = '0';
-        });
-      });
-    }
-
-    // Render Projects into Grid with 3D Tilt enabled
-    let currentFilter = 'all';
-
+    // ---------- Projects archive ----------
     function renderProjects(filter = 'all') {
       currentFilter = filter;
+      const fa = currentLang === 'fa';
       const grid = document.getElementById('projectsGrid');
-      grid.innerHTML = '';
-
-      const filtered = (filter === 'all') 
-        ? projectsData 
-        : projectsData.filter(p => p.category === filter);
-
-      filtered.forEach((p, index) => {
-        const card = document.createElement('a');
-        card.href = `projects/${p.id}.html`;
-        card.className = 'glass-card rounded-3xl overflow-hidden cursor-pointer group flex flex-col justify-between tilt-card';
-
-        const title = (currentLang === 'fa') ? p.titleFa : p.titleEn;
-        const categoryLabel = (currentLang === 'fa') ? p.categoryFa : p.categoryEn;
-        const desc = (currentLang === 'fa') ? p.descFa : p.descEn;
-
-        card.innerHTML = `
-          <div class="glare-overlay"></div>
-          <div>
-            <div class="h-64 sm:h-72 w-full overflow-hidden relative bg-slate-100">
-              <img loading="lazy" src="${p.heroImg}" alt="${title}" class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
-              <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-bold bg-white/95 text-slate-900 border border-slate-200/80 shadow-sm" style="transform: translateZ(25px);">
-                ${categoryLabel}
-              </span>
-            </div>
-            <div class="p-6">
-              <div class="text-[11px] font-mono text-slate-500 mb-1 flex items-center justify-between font-semibold" style="transform: translateZ(20px);">
-                <span>${p.client}</span>
-                <span>${p.year}</span>
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-lavenderDark transition-colors mb-2 line-clamp-1" style="transform: translateZ(30px);">
-                ${title}
-              </h3>
-              <p class="text-xs text-slate-500 font-normal line-clamp-2 leading-relaxed" style="transform: translateZ(15px);">
-                ${desc}
-              </p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 text-xs font-bold text-slate-600 group-hover:text-brand-lavenderDark transition-colors" style="transform: translateZ(20px);">
-            <span>${(currentLang === 'fa') ? 'مشاهده کیس‌استادی' : 'View Case Study'}</span>
-            <i data-lucide="${(currentLang === 'fa') ? 'arrow-left' : 'arrow-right'}" class="w-4 h-4 group-hover:translate-x-${(currentLang === 'fa') ? '-1' : '1'} transition-transform text-brand-lavenderDark"></i>
-          </div>
-        `;
-
-        grid.appendChild(card);
-      });
-
-      // Update counters & 3D tilt
-      updateCategoryCounts();
-      lucide.createIcons();
-      init3DCardTilt();
+      const list = (filter === 'all') ? projectsData : projectsData.filter(p => p.category === filter);
+      grid.innerHTML = list.map(p => {
+        const title = fa ? p.titleFa : p.titleEn, cat = fa ? p.categoryFa : p.categoryEn, desc = fa ? p.descFa : p.descEn;
+        return `<a class="work" href="projects/${p.id}.html">
+          <div class="img"><img loading="lazy" src="${p.heroImg}" alt="${title}"></div>
+          <div class="meta"><span>${cat}</span></div>
+          <h3>${title}</h3>
+          <p>${desc}</p>
+        </a>`;
+      }).join('');
+      updateCounts();
     }
-
-    function updateCategoryCounts() {
+    function updateCounts() {
+      const fmt = (n) => n.toLocaleString(currentLang === 'fa' ? 'fa-IR' : 'en');
       document.querySelectorAll('[data-count-cat]').forEach(el => {
-        const n = projectsData.filter(p => p.category === el.dataset.countCat).length;
-        el.innerText = String(n).padStart(2, '0');
+        el.textContent = fmt(projectsData.filter(p => p.category === el.dataset.countCat).length) + ' ' + t('unit');
       });
-      const categories = ['all', 'packaging', 'label', 'branding', 'billboard', 'photography'];
-      categories.forEach(cat => {
-        const el = document.getElementById(`count-${cat}`);
-        if (el) {
-          const count = (cat === 'all') 
-            ? projectsData.length 
-            : projectsData.filter(p => p.category === cat).length;
-          el.innerText = count;
-        }
+      ['all', 'packaging', 'label', 'branding', 'billboard', 'photography'].forEach(cat => {
+        const el = document.getElementById('count-' + cat);
+        if (el) el.textContent = fmt(cat === 'all' ? projectsData.length : projectsData.filter(p => p.category === cat).length);
       });
     }
-
-    // Filter Button Click Handler
     function filterProjects(cat) {
-      document.querySelectorAll('.tag-badge').forEach(b => {
-        b.classList.remove('active');
-        if (b.getAttribute('data-filter') === cat) {
-          b.classList.add('active');
-        }
-      });
+      document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
       renderProjects(cat);
     }
 
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      menu.classList.toggle('hidden');
-    }
-
-    // Quick Inquiry Form submit
+    // ---------- Inquiry form -> WhatsApp ----------
     function handleInquirySubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('inqName').value;
-      const phone = document.getElementById('inqPhone').value;
-      const service = document.getElementById('inqService').value;
-
-      const text = `سلام وقت بخیر، درخواست استعلام طراحی از طرف:
-نام: ${name}
-شماره: ${phone}
-نوع پروژه: ${service}`;
-
-      window.open(`https://wa.me/989226056014?text=${encodeURIComponent(text)}`, '_blank');
+      const sel = document.getElementById('inqService');
+      const text = `${t('wa_hello')}\n${t('wa_name')}: ${document.getElementById('inqName').value}\n${t('wa_phone')}: ${document.getElementById('inqPhone').value}\n${t('wa_job')}: ${sel.options[sel.selectedIndex].textContent}`;
+      window.open('https://wa.me/989226056014?text=' + encodeURIComponent(text), '_blank', 'noopener');
     }
 
-    // Init All on DOM load
     window.addEventListener('DOMContentLoaded', () => {
-      // Restore saved preferences (language switches also re-render the grid)
-      if (localStorage.getItem('theme') === 'dark') { currentTheme = 'light'; toggleTheme(); }
-      if (localStorage.getItem('lang') === 'en') { toggleLanguage(); } else { renderProjects('all'); }
-      renderProjects(currentFilter);
+      let saved = 'fa'; try { saved = localStorage.getItem('lang') === 'en' ? 'en' : 'fa'; } catch (e) {}
+      applyLang(saved);
       init3DBoxInteraction();
-      init3DCardTilt();
       lucide.createIcons();
     });
+  </script>
+
+  <script>
+  // Scroll progress, horizontal gallery, active nav link
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var bar = $('progressBar'), hs = $('hs'), stick = $('hsStick'), track = $('track'), fill = $('hsFill');
+    var cards = [].slice.call(track.children);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var dist = 0, native = false;
+
+    function setMode() {
+      native = reduce.matches;
+      hs.classList.toggle('native', native);
+      if (native) { hs.style.height = ''; track.style.transform = ''; track.setAttribute('tabindex', '0'); track.setAttribute('role', 'region'); track.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Selected projects' : 'پروژه‌های برگزیده'); }
+      else { track.removeAttribute('tabindex'); track.removeAttribute('role'); track.removeAttribute('aria-label'); }
+    }
+    function layout() {
+      if (native) return;
+      dist = Math.max(0, track.offsetWidth - stick.clientWidth);
+      hs.style.height = (window.innerHeight + dist) + 'px';
+    }
+    var links = [].slice.call(document.querySelectorAll('header nav a[href^="#"]'));
+    function tick() {
+      var h = document.documentElement;
+      bar.style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%';
+      if (!native) {
+        var r = hs.getBoundingClientRect(), span = hs.offsetHeight - window.innerHeight;
+        var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+        var sign = document.documentElement.dir === 'rtl' ? 1 : -1;
+        track.style.transform = 'translateX(' + (sign * p * dist) + 'px)';
+        fill.style.width = (p * 100) + '%';
+      }
+      var y = window.innerHeight * 0.4;
+      links.forEach(function (a) {
+        var s = document.querySelector(a.getAttribute('href')); if (!s) return;
+        var e = a.dataset.end ? document.getElementById(a.dataset.end) : s;
+        var on = s.getBoundingClientRect().top < y && e.getBoundingClientRect().bottom > y;
+        a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    // keyboard: focusing an off-screen card scrolls the page to the matching spot
+    cards.forEach(function (c, i) {
+      c.addEventListener('focus', function () {
+        if (native) return;
+        var span = hs.offsetHeight - window.innerHeight, top = hs.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo(0, top + (i / Math.max(1, cards.length - 1)) * span);
+      });
+    });
+    stick.addEventListener('scroll', function () { stick.scrollLeft = 0; });
+
+    setMode(); layout(); tick();
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', function () { layout(); tick(); });
+    window.addEventListener('load', function () { layout(); tick(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); tick(); });
+    reduce.addEventListener && reduce.addEventListener('change', function () { setMode(); layout(); tick(); });
+    new MutationObserver(function () { setMode(); setTimeout(function () { layout(); tick(); }, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
   </script>
 </body>
 </html>

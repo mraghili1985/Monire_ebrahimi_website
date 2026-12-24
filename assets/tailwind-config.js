@@ -4,25 +4,25 @@
         extend: {
           colors: {
             brand: {
-              lavender: '#2B2D7E',
-              lavenderLight: '#9FA1D3',
-              lavenderSoft: '#E3E4EF',
-              lavenderDark: '#1B1D5A',
-              beige: '#C9A55C',
-              beigeLight: '#EADBB7',
-              beigeSoft: '#EFEFF3',
-              beigeDark: '#9A7B34',
-              lightBg: '#ECEDF1',
-              lightSurface: '#FFFFFF',
-              lightBorder: 'rgba(43, 45, 126, 0.16)',
-              dark: '#0E0F24',
-              cardDark: '#17183A'
+              lavender: '#FF5A1F',
+              lavenderLight: '#FF9B66',
+              lavenderSoft: '#2C2C2C',
+              lavenderDark: '#FF7A3D',
+              beige: '#CCCCCC',
+              beigeLight: '#CCCCCC',
+              beigeSoft: '#2C2C2C',
+              beigeDark: '#FF7A3D',
+              lightBg: '#1A1A1A',
+              lightSurface: '#2C2C2C',
+              lightBorder: 'rgba(255, 255, 255, 0.12)',
+              dark: '#1A1A1A',
+              cardDark: '#2C2C2C'
             }
           },
           fontFamily: {
             fa: ['Vazirmatn', 'sans-serif'],
-            en: ['Plus Jakarta Sans', 'sans-serif'],
-            display: ['Bebas Neue', 'sans-serif']
+            en: ['Questrial', 'sans-serif'],
+            display: ['Cinzel', 'serif']
           }
         }
       }
