@@ -223,14 +223,17 @@
 
     /* Soft 3D Ground Shadow */
     .ground-shadow-3d {
-      width: 340px;
-      height: 70px;
+      position: absolute;
+      left: 50%;
+      bottom: 16%;
+      translate: -50% 0;
+      width: min(340px, 80%);
+      height: 34px;
       background: radial-gradient(ellipse at center, rgba(30, 20, 45, 0.28) 0%, transparent 70%);
       filter: blur(10px);
       border-radius: 50%;
-      transform: rotateX(85deg) translateZ(-110px);
-      pointer-events-none;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
     .dark .ground-shadow-3d {
       background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
@@ -238,8 +241,8 @@
 
     /* 3D floating animation */
     @keyframes floatY {
-      0%, 100% { transform: translateY(0px) rotateX(24deg) rotateY(-32deg); }
-      50% { transform: translateY(-14px) rotateX(18deg) rotateY(-20deg); }
+      0%, 100% { transform: translateY(0px) rotateX(-24deg) rotateY(-32deg); }
+      50% { transform: translateY(-14px) rotateX(-18deg) rotateY(-20deg); }
     }
     .auto-float {
       animation: floatY 6s ease-in-out infinite;

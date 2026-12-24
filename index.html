@@ -179,7 +179,7 @@
 
         <div>
           <div class="stage-3d" id="stage" tabindex="0" role="group" aria-label="مدل سه‌بعدی جعبه؛ با کلیدهای جهت‌دار بچرخانید" data-i18n-aria="stage_label">
-            <div id="interactiveBox" class="box-3d auto-float" style="transform: rotateX(24deg) rotateY(-32deg);" aria-hidden="true">
+            <div id="interactiveBox" class="box-3d auto-float" style="transform: rotateX(-24deg) rotateY(-32deg);" aria-hidden="true">
               <div class="face-3d face-front"></div>
               <div class="face-3d face-back"></div>
               <div class="face-3d face-left"></div>
@@ -382,13 +382,17 @@
     // ---------- 3D box ----------
     const boxEl = document.getElementById('interactiveBox');
     let isDragging = false, startX = 0, startY = 0;
-    let currentRotX = 24, currentRotY = -32;
+    let currentRotX = -24, currentRotY = -32;
     let isFolded = true, isAutoRotating = !reduceMotion.matches;
 
     function setBoxTransform() {
       boxEl.style.transform = `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg)`;
     }
-    function stopFloat() { boxEl.classList.remove('auto-float'); boxEl.style.transition = 'none'; }
+    // once the visitor turns the box, keep their view instead of snapping back to the float loop
+    function stopFloat() {
+      boxEl.classList.remove('auto-float'); boxEl.style.transition = 'none';
+      if (isAutoRotating) { isAutoRotating = false; syncLabButtons(); }
+    }
     function dragMove(x, y) {
       currentRotY += (x - startX) * 0.45;
       currentRotX = Math.max(-65, Math.min(65, currentRotX - (y - startY) * 0.45));
@@ -430,7 +434,7 @@
         boxEl.classList.remove('auto-float'); boxEl.style.opacity = '0'; shadow.style.opacity = '0'; dieline.hidden = false;
       } else {
         dieline.hidden = true; boxEl.style.opacity = '1'; shadow.style.opacity = '1';
-        currentRotX = 24; currentRotY = -32; setBoxTransform();
+        currentRotX = -24; currentRotY = -32; setBoxTransform();
         if (isAutoRotating) boxEl.classList.add('auto-float');
       }
       syncLabButtons();
